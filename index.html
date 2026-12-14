@@ -334,6 +334,15 @@ details.card p{font-size:14px;margin:2px 0}
 .fishpad{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:340px;margin:0 auto;width:100%}
 .fp{aspect-ratio:1;border-radius:28px;border:0;opacity:.4;cursor:pointer;box-shadow:var(--shadow);transition:opacity .1s,transform .1s;touch-action:manipulation}
 .fp.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 34px #fffa}
+/* v12 barra upgrade */
+.react{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.react button{font-size:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;width:52px;height:48px;cursor:pointer}
+.react button:active{transform:scale(.88)}
+.tip{font-size:14px;font-weight:700;opacity:.9;background:rgba(0,0,0,.08);border-radius:12px;padding:6px 10px}
+.face.front.out .tip{background:rgba(255,255,255,.15)}
+.awards{display:flex;flex-direction:column;gap:6px}
+.awards .aw{display:flex;gap:10px;align-items:center;font-weight:800}
+.awards .aw .e{font-size:26px}
 @media (max-width:360px){.cgrid{grid-template-columns:repeat(2,1fr)}.ggrid{grid-template-columns:repeat(2,1fr)}.logo h1{font-size:56px}}
 </style>
 </head>
@@ -742,6 +751,54 @@ const LEGS=[['القطة','٤'],['الدجاجة','٢'],['العنكبوت','٨'
 const COLOR_OF=[['الطماطة','أحمر'],['الخيار','أخضر'],['الثلج','أبيض'],['الفحم','أسود'],['الليمون','أصفر'],['السما','أزرق'],['الباذنجان','بنفسجي'],['الشوكولاتة','بني'],['العشب','أخضر'],['الدم','أحمر'],['الحليب','أبيض'],['الغراب','أسود'],['الموز','أصفر'],['البحر','أزرق'],['البرتقال','برتقالي']];
 const ALL_COLORS=['أحمر','أخضر','أبيض','أسود','أصفر','أزرق','بنفسجي','بني','برتقالي','وردي'];
 DUMB_SCEN.push('يسأل «وين التلفون؟» وهو يحچي بيه 📞','يطفي الضوء ويدوّر على شي بالظلام 💡','يحط الجوارب بالمطبخ 🧦','ينسى السيارة شغالة ويروح 🚗','يحچي ويا الآلة الحاسبة ويزعل منها 🧮','يدق على الباب وهو داخل البيت 🚪','يصوّر شاشة التلفون بتلفون ثاني 📸','يكتب «ههههه» وهو وجهه جدي 😐','يسوي تحديث للتلفون بنص المكالمة 📲','يشتري أكل وينساه بالمحل 🛍️','يلبس نظارة شمسية بالليل 🕶️','ينام بالسيارة وهو السايق 😴','ينادي القطة باسم أخوه 🐱','يغلط بعيد ميلاده 🎂','يگول «تصبح على خير» الساعة ٣ العصر','يضيّع المفتاح وهو بالقفل 🔑','يدوّر على الريموت والتلفزيون مطفي 📺','يشرب ماي من قنينة الزيت 🛢️','يحط التلفون بالثلاجة والماي بالجيب 🧊','يسأل البياع «عندك اللي ما عندك؟» 🤷','يتصل بأحد ويسأله «منو انت؟» ☎️','يكوي التيشيرت وهو لابسه 👕','يحچي بالإنكليزي ويا قطته 🐈','يسلّم على واحد ما يعرفه بحرارة 🤝','يركض ورا الباص بعد ما طلع ✋','يضحك بصوت عالي بالمكتبة 📚','يفتح الثلاجة ويسكرها ٥ مرات بدون ما ياخذ شي 🧊','يحط ملح بالشاي ☕','يطبخ بيض وينساه لحد ما يحترگ 🍳','يقرا الرسالة ويرد على رسالة ثانية 💬','يسوي سيلفي ويا الحايط 🤳','يحلق نص لحيته وينسى النص الثاني 🪒','يلبس الحذاء بالرجل الغلط 👟','ينسى اسم صديقه بنص السالفة 🤭','يگول «أنا جاي» وهو بعده نايم 🛏️','يضيع بالمول ويتصل بأمه 🛍️','يكتب كلمة السر على ورقة ويلزگها بالشاشة 🔐','ينادي الطيارة بالسما «تعالي!» ✈️','يشتري قبعة شتوية بتموز 🧢','يحاول يشحن التلفون بالريموت 🔌','يسأل «شنو اليوم؟» ٥ مرات باليوم 📅','يرقص بالعرس قبل لا تشتغل الموسيقى 💃','يدفع الحساب ويطلع بدون الأكل 🍔','ينزل من الباص بالمحطة الغلط 🚌','يرد على التلفون وهو ما يرن 📱','يصفّگ بالسينما بنص الفلم 👏','يحط السكر بالرز 🍚','يغسل السيارة ويمطر وراها مباشرة 🌧️','يدخل الحمام الغلط بالمطعم 🚻','يغني أغنية ويغلط بكل الكلمات 🎤','يجيب هدية ويقول سعرها 💰','يطلب بيتزا ويسأل إذا بيها عجين 🍕','يسوق وهو ناسي الهاندبريك 🛑','يتصور ويا تمثال ويسلم عليه 🗿','يسأل الطبيب «شكد عمري؟» 🩺','يشغّل المبردة بالشتا ❄️','يحاول يفتح الباب بالريموت 🚪','ينسى نظارته بالثلاجة 👓','يدز «صباح الخير» بنص الليل 🌙','يدوّر على القلم وهو ماسكه بحلگه 🖊️','يسوي واجب غيره ويسلمه باسمه 📝','يحجز موعد وينساه بنفس اليوم 📆','يتأخر على موعد ويگول «الطريق زحمة» وهو جارنا 🏠','يركب المصعد لطابق واحد 🛗','يفتح المظلة جوّا البيت ☂️','يسأل السمكة «جوعانة؟» 🐠','ينادي على أخوه وهو گاعد يمه 🗣️','يشرب الدوا قبل لا يقرا الاسم 💊','يحط الجاكيت بالمكوى ويطلع 🔥','يگول «إي» على كل سؤال وهو ما فاهم 😶','يسافر وينسى الشنطة بالبيت 🧳','يلگى فلوس بجيبه ويفرح كأنه ربح جائزة 💵','يشتري شي ويرجعه ويشتريه مرة ثانية 🔁','يحچي ويا السيري ويزعل منها 🤖','يدوّر على شغلة بگوگل ويلگاها بجيبه 🔎','يتصل على رقمه هو 📞','يضرب نفسه بالباب ويعتذر للباب 🚪','يحط فيديو بصوت عالي بالجامعة 🔊','يغفى وهو ياكل 🍽️','يرسم على الحايط ويگول «مو آني» 🖍️');
+CATS.push(
+ {id:'furniture',name:'أثاث',emoji:'🛋️',words:['قنفة','كرسي','طاولة','سرير','دولاب','كومدينو','تسريحة','مكتبة','رف','أباجورة','ستارة','زولية','مراية','كرسي هزاز','بوفيه','طاولة طعام','كرسي مكتب','مكتب','جاكامة أحذية','شماعة','سرير أطفال','مهد','فراش','مخدة','لحاف','سرير بطابقين','طاولة قهوة','كنبة سرير','كنبة زاوية','ميز تلفزيون','كرسي بلاستك','مقعد','بانكة','ثريا','سجادة صلاة']},
+ {id:'kitchen',name:'أدوات المطبخ',emoji:'🍳',words:['قدر','طاوة','ملعقة','شوكة','سكين','خاشوگة','قدر ضغط','مغرفة','مصفاية','صينية','صحن','كاسة','استكان','قوري','كتلي','خلاط','فرامة','مبشرة','لوح تقطيع','فتاحة علب','شوبك','قالب كيك','ترمس','سلة خبز','طباخ','فرن','غسالة صحون','مايكرويف','محمصة','ملّاحة','قمع','ماعون','جاروشة']},
+ {id:'bath',name:'أدوات الحمام',emoji:'🛁',words:['صابون','شامبو','منشفة','فرشة أسنان','معجون أسنان','مشط','ليفة','دوش','بانيو','مغسلة','مراية','مكينة حلاقة','شفرة','سشوار','طاسة','إبريق','مزيل عرق','عطر','كريم','مناديل','سلة غسيل','ممسحة','حنفية','سيفون','ستارة الحمام','نعال الحمام','كيس ليفة','صبغ شعر','عود أذن']},
+ {id:'toys',name:'ألعاب أطفال',emoji:'🧸',words:['دمية','دبدوب','طوبة','طيارة ورقية','سيارة ريموت','مكعبات','بازل','بايسكل','زحليقة','مرجوحة','بالون','فرفيرة','قطار ألعاب','صافرة','طبل','مسدس ماي','دعبل','طوق','حبل قفز','روبوت','لعبة الطبخ','بيت الدمى','لوح رسم','عجلة سكوتر','ديناصور بلاستك','مكعب روبيك','يويو','فقاعات صابون']},
+ {id:'shops',name:'محلات وأسواق',emoji:'🏪',words:['سوبرماركت','صيدلية','مخبز','قصاب','خضّار','حلاق','خياط','مكتبة','محل موبايلات','محل ملابس','صاغة','عطار','محل حلويات','كبابچي','مطعم','كافيه','محطة بنزين','بنك','صيرفة','محل أحذية','محل ألعاب','سمّاك','فرّان','ستوديو تصوير','ورشة تصليح','محل أدوات منزلية','معرض سيارات','محل عطور','بسطية']},
+ {id:'tools',name:'العدّة والأدوات',emoji:'🔧',words:['چاكوچ','درنفيس','سبانة','بلايس','منشار','دريل','مسمار','برغي','متر قياس','دَرَج','مجرفة','فرشاة صبغ','صبغ','لاصق','شريط لاصق','مقص','كماشة','ميزان ماء','قفل','سلك كهرباء','تورچ','مبرد','سطل','خرطوم','بطارية','لحّام','عربانة','كفوف شغل','خوذة']},
+ {id:'wedding',name:'العرس',emoji:'💍',words:['عروس','عريس','كيك العرس','زفة','دبكة','طبل','خاتم','فستان أبيض','بدلة','مصوّر','قاعة','حنّة','زغاريد','ورد','سيارة العرس','بطاقة دعوة','ذهب','شهر العسل','دي جي','رقص','خطوبة','مهر','شبكة','ضيوف','كوشة','مكياج','صينية الحنة','الطگة (الرقصة)','خالة العريس','بوفيه العرس']},
+ {id:'hospital',name:'المستشفى',emoji:'🏥',words:['طبيب','ممرضة','إبرة','سرير مستشفى','إسعاف','كرسي متحرك','سماعة طبيب','دوا','شاش','جبس','أشعة','عملية','مختبر','تحليل دم','كمامة','حرارة','محرار','مغذي','زيارة','استعلامات','طوارئ','جرّاح','تخدير','ضماد','عكازة','كفوف طبية','موعد','قياس ضغط','صورة رنين']},
+ {id:'carbrands',name:'ماركات سيارات',emoji:'🚙',words:['تويوتا','كيا','هيونداي','نيسان','مرسيدس','بي إم دبليو','شفروليه','فورد','هوندا','لكزس','أودي','فولكس فاكن','بورش','فيراري','لامبورغيني','جيب','دودج','جي إم سي','ميتسوبيشي','مازدا','سوزوكي','بيجو','رينو','شيري','جيلي','تسلا','رولز رويس','بنتلي','لاند روفر']},
+ {id:'insects',name:'حشرات',emoji:'🐞',words:['نملة','ذبانة','بعوضة','صرصور','نحلة','دبور','فراشة','خنفساء','دعسوقة','جرادة','عنكبوت','عقرب','دودة','قملة','برغوث','يعسوب','يراعة','فرس النبي','أرضة','بق الفراش','صرصار الليل','حشرة العث','دودة القز']},
+ {id:'birds',name:'طيور',emoji:'🐦',words:['حمامة','عصفور','غراب','نسر','صقر','بومة','ببغاء','بطريق','نعامة','طاووس','دجاجة','ديچ','بطة','وزة','لقلق','بلبل','هدهد','نورس','فلامنغو','كناري','بجعة','ديچ رومي','سنونو','قطا','حجل','زرزور']},
+ {id:'sea',name:'حيوانات البحر',emoji:'🐠',words:['سمكة','قرش','حوت','دولفين','أخطبوط','سلطعون','روبيان','قنديل البحر','نجمة البحر','فرس البحر','سلحفاة بحرية','فقمة','حبار','محار','مرجان','حوت أزرق','أسد البحر','سمكة المهرج','لخمة','سمكة منتفخة','ثعبان البحر','كركند']},
+ {id:'travel',name:'السفر',emoji:'✈️',words:['جواز سفر','تذكرة','جنطة سفر','مطار','طيارة','فندق','فيزا','خريطة','كاميرا','نظارة شمسية','شاطئ','جزيرة','خيمة','قطار','سفينة','مرشد سياحي','هدايا تذكارية','صرافة','حجز','تأخير الرحلة','ختم الجواز','بوابة الطيارة','حزام الأمان','مضيفة','استقبال الفندق','وزن الجنطة الزايد']},
+ {id:'garden',name:'الحديقة',emoji:'🌳',words:['شجرة','ورد','ثيل','نافورة','مصطبة','مرجوحة','سياج','صوندة','مجرفة','مقص تقليم','سندانة','بذور','سماد','نخلة','شتلة','عريشة عنب','زهرة','رازقي','شبوي','ياسمين','بركة سمك','كرسي حديقة','فانوس حديقة','عش طيور','فزّاعة']},
+ {id:'beauty',name:'التجميل والعناية',emoji:'💄',words:['أحمر شفاه','مسكارا','كحل','بودرة','مناكير','عطر','مشط','سشوار','مكواة شعر','مرطب','واقي شمس','كريم','ماسك','رموش صناعية','حنّة','صبغ شعر','مكياج','فرشاة مكياج','مراية صغيرة','ملقط','مبرد أظافر','بخاخ شعر','جل شعر','صالون']},
+ {id:'market',name:'السوبرماركت',emoji:'🛒',words:['رز','سكر','طحين','زيت','شاي','معكرونة','حليب','بيض','جبن','لبن','صمون','تونة','معجون طماطة','شيبس','بسكت','صابون','كلينكس','ماي','عصير','علچ','شوكولاتة','كاتشب','مايونيز','كورن فليكس','حفاظات','عربانة التسوق','كاشير','كيس نايلون','عدس']},
+ {id:'street',name:'أكلات الشوارع',emoji:'🌯',words:['فلافل','شاورما','لفة عمبة','باگلة بالدهن','لبلبي','شلغم','عرنوص مشوي','كبة','سمبوسة','بطاطا مقلية','همبرگر','كباب','تكة','عروگ','حمص','شيش طاوق','معلاگ','باجة','شاي أبو الهيل','رقي مثلج','كص','جگاير لحم','صمونة بيض','حلاوة طحين','گيمر وعسل']},
+ {id:'ramadan',name:'رمضان',emoji:'🌙',words:['سحور','فطور','تمر','شوربة','المسحراتي','فانوس','صلاة التراويح','هلال','العيد','زكاة','زلابية','محيبس','مدفع الإفطار','عزيمة فطور','الأذان','صيام','زيارة الأقارب','نومي بصرة','عرق سوس','تمر هندي','دولمة الفطور','حلويات العيد','ختمة القرآن','ليلة القدر']},
+ {id:'winter',name:'الشتا',emoji:'❄️',words:['مطر','ثلج','صوبة','بطانية','قمصلة','كفوف','لفّاف','شوربة عدس','شاي حار','مظلة','برد','نشلة','عطسة','جواريب صوف','بخار','طين','زكام','لبلبي','كستناء','نار','مدفأة','غيم','رعد','برق','بالطو']},
+ {id:'summer',name:'الصيف بالعراق',emoji:'☀️',words:['مبردة','سبلت','رقي','آيس كريم','مسبح','بحر','شاطئ','عطش','عرق','شمس','شورت','نعال','نظارة شمسية','عطلة','غبار','انقطاع الكهرباء','مولدة','ماي بارد','شربت','بانكة','واقي شمس','النوم بالسطح','ثلج بالترمس','دوشة الظهر','لگلگ']},
+ {id:'music',name:'آلات موسيقية',emoji:'🎸',words:['عود','كمان','جيتار','بيانو','طبل','دربكة','ناي','ساكسفون','قانون','دف','ترومبيت','أورگ','هارمونيكا','فلوت','درامز','بزق','جوزة','سنطور','زرنة','إكسيليفون','مايكروفون','مكبر صوت']},
+ {id:'office',name:'المكتب والدوام',emoji:'🗂️',words:['كمبيوتر','طابعة','فايل','دبّاسة','كلبس','قلم','ممحاة','دفتر','تقويم','كرسي دوّار','مكتب','تلفون أرضي','ختم','اجتماع','مدير','راتب','إجازة','بصمة الدوام','استراحة','قهوة الصبح','ورق طباعة','سكرتير','بطاقة تعريف','كتاب رسمي','تعال باچر']},
+ {id:'appliances',name:'أجهزة كهربائية',emoji:'🔌',words:['ثلاجة','مجمدة','غسالة','نشافة','مكنسة كهربائية','مكوى','مايكرويف','خلاط','عصارة','غلاية','سخان ماي','مبردة','سبلت','بانكة','صوبة كهرباء','تلفزيون','رسيفر','راوتر','قلاية هوائية','ماكنة قهوة','محمصة خبز','شفاط','ثرامة','ماكنة خياطة','مولدة صغيرة','منظم كهرباء','جرس الباب']},
+ {id:'tv',name:'التلفزيون والبرامج',emoji:'📺',words:['نشرة الأخبار','مسلسل','كارتون','إعلان','برنامج طبخ','مباراة كرة','فلم رعب','فلم كوميدي','برنامج مسابقات','النشرة الجوية','مسلسل تركي','وثائقي حيوانات','برنامج مقالب','حفلة غنائية','ريموت','قناة أطفال','بث مباشر','فاصل إعلاني','مذيع','ضيف البرنامج','مسلسل رمضان','الحلقة الأخيرة']},
+ {id:'mall',name:'المول',emoji:'🏬',words:['سلّم كهربائي','مصعد','سينما','صالة ألعاب','مطاعم الأكل السريع','محل ملابس','محل عطور','كافيه','باركنگ','حمّام المول','محل ألعاب','نافورة','حارس أمن','تخفيضات','غرفة القياس','كاشير','عربانة','محل نظارات','صالون','بوث تصوير','مكتب الاستعلامات','محل حلويات']},
+ {id:'folkgames',name:'ألعاب شعبية عراقية',emoji:'🪀',words:['محيبس','دعبل','الختيلة','الحجلة','جر الحبل','طوبة','الشدة','طاولي','دومينو','طيارة ورق','المصارعة','الكراسي الموسيقية','لعبة الحية والدرج','عسكر وحرامية','الغميضة','سبع حجارات','الطفيرة (نط الحبل)']},
+ {id:'bag',name:'أشياء بالجنطة',emoji:'🎒',words:['محفظة','مفاتيح','تلفون','شاحن','باور بانك','سماعات','مناديل','علچ','قلم','دفتر','نظارة','عطر','مرطب شفايف','ماي','مشط','كمامة','جواز','فلوس','كارت بنك','مظلة صغيرة','حبة صداع','شوكولاتة']},
+ {id:'colors',name:'ألوان',emoji:'🎨',words:['أحمر','أزرق','أخضر','أصفر','أسود','أبيض','بنفسجي','وردي','برتقالي','بني','رصاصي','ذهبي','فضي','سمائي','كحلي','زيتوني','فيروزي','نيلي','بيج','عنابي']}
+);
+Q_HINTS.push('لو هذا الشي صار إنسان، شنو يكون شغله؟ 😂','شكد سعره بالدينار العراقي؟','أبو المولدة يحتاجه؟ ⚡','تاخذه وياك للكشتة؟','لو أمك تشوفه شنو تگول؟ 👩','ينفع هدية لعيد الحب؟ 💘','يجي بالعرس العراقي؟','لو تكدر تاكله، تاكله؟ 😋','يخوّف؟ 👻','موجود بالشورجة؟','تحطه بالثلاجة؟','الشايب يستخدمه؟ 👴','الطفل يلعب بيه؟','يكسر إذا وگع؟','يحتاج كهرباء؟','لو حيوان، شنو يكون؟','يسوي صوت؟ قلّده! 🔊','يتعلّق على الحايط؟','كم واحد منه عندك؟','تكدر تشيله بإيد وحدة؟','أبوك يحبه؟','لونه يتغير؟','تشوفه كل يوم؟','يطلع بالأفلام؟ 🎬','ينطبخ؟ 🍳','يتأثر بالمطر؟','ينحط بالسيارة؟','تكدر تنام وياه؟ 😴','يطلع بالتيك توك؟','إذا ضاع منك تزعل؟','يرتبط برمضان؟ 🌙','يتصلّح إذا خرب؟','تكدر تهديه لمديرك؟ 😏','يجي بالعيد؟','يحتاج غسيل؟','لو صار مشهور، شنو يصير؟','تحسد اللي عنده؟ 😂','يناسب الحرامي؟ 🦹','يستخدموه بالمستشفى؟','يتاكل بالخاشوگة؟','يناسب السفر؟ ✈️','يدخل بالجيب؟','الأغنياء يحبوه أكثر؟ 💰','يذكّرك بالطفولة؟','يجي بالمدرسة؟','يحتاج شحن؟ 🔋','تلگاه بالحمام؟','لو تبيعه، شكد تطلب؟','تكدر تعيش وياه بغرفة وحدة؟','إذا انكسر، تبچي عليه؟ 😭','يصير منه أكثر من حجم؟','يجيبوه بالهدايا؟ 🎁','الجيران يستلفوه؟','تشتريه أونلاين؟','يناسب الشتا العراقي؟ ❄️','لو جدتك تحچي عنه، شنو تگول؟ 👵','شكد صار عمره ببيتكم؟','تقبل يكون اسمك؟ 😂','يعجب القطط؟ 🐱');
+CAUGHT_ROASTS.push('اللي برّا السالفة طلع برّا الجو كله 😂','حتى جدتي عرفتك 👵','وجهك كان يصيح «آني برّا السالفة!»','كشفوك أسرع من ما تنقطع الوطنية ⚡','حظ أوفر بالجولة الجاية 🍀','لا تشتغل جاسوس بالمستقبل رجاءً 🕵️','عرق جبينك فضحك 😅','گلت «يعتمد» عشر مرات... واضح! 😂');
+ESCAPED_ROASTS.push('خلّاكم تشكّون ببعض وهو يضحك 😂','يستاهل وظيفة بالمخابرات 🕶️','أذكى منكم كلكم بهالجولة 🧠','ضحك عليكم وانتو تتعاركون 🍿','وجهه بوكر احترافي 😐','الشلة كلها تحتاج نظارات 👓');
+WRONG_ACCUSE.push('{n} يريد محامي هسه 👨‍⚖️','حرام عليكم، {n} كان داخل السالفة 😭','{n} راح يزعل ويطلع من الشلة 😂','{n} يطالب بتعويض: صحن باجة 🍲');
+PASS_LINES.push('اللي يبصبص يلبس قمصلة بتموز 🥵','خلّي وجهك بوكر 😐','لا تضحك وانت تشوف بطاقتك 😂','الكل يباوع للسقف 👆','غطّي الشاشة بإيدك 🤚','اللي يبصبص يغسل الصحون اليوم 🧽');
+GUESS_RIGHT.push('حتى وهو برّا السالفة طلع فاهم 😎','هذا مو برّا السالفة، هذا داخل بروحه 😂');
+GUESS_WRONG.push('ولا قريب يمعود 😂','لو خلّيته يخمّن سنة ما يعرفها 🐢');
+const OUT_TIPS=['إذا ما تعرف، گول «يعتمد» بثقة 😏','هز راسك وسوّي نفسك فاهم 🙂','اسأل سؤال عام مثل «تحبه؟»','لا تتعرّق! 😅','ضحكة صغيرة تمشّي الحال 😁','گول «أكيد» لأي سؤال 😎','اسرق كلمات من أجوبتهم 🦊','لا تباوع للأرض، يشكّون بيك 👀','إذا انحصرت، گول «هاي سالفة طويلة» 😂'];
+const IN_TIPS=['لا توضّح هواية! 🤫','باوع على عيون الكل... منو يتعرّق؟ 👀','اسأل سؤال ذكي يفضح اللي برّا السالفة 🕵️','لا تضحك هسه! 😐','اللي يگول «يعتمد» هواية... مشكوك بيه 🤨','خلّي جوابك نص واضح ونص غامض 😏'];
+const REACTS=[['😂','honk'],['🤨','boing'],['🥁','drum'],['👏','win'],['😱','buzz'],['🤡','fail']];
+TWISTS.push({id:'nobody',e:'🤷',n:'ماكو أحد برّا السالفة!',d:'مقلب! كلكم كنتوا داخل السالفة 😂',w:.9,classic:true,secret:true},
+ {id:'mime',e:'🤐',n:'جولة الإشارات',d:'الأجوبة بالإشارات بس، ممنوع الحچي!',w:1},
+ {id:'oldman',e:'👴',n:'جولة الشياب',d:'احچوا ببطء وبصوت شايب كبير',w:1},
+ {id:'baby',e:'👶',n:'جولة الأطفال',d:'احچوا مثل الأطفال الصغار!',w:1},
+ {id:'news',e:'🎙️',n:'نشرة الأخبار',d:'كل سؤال وجواب بصوت مذيع أخبار رسمي',w:1},
+ {id:'rhyme',e:'🎶',n:'جولة القافية',d:'كل جواب لازم يكون بقافية!',w:.8},
+ {id:'moms',e:'👩‍👦',n:'جولة الأمهات',d:'سولفوا كأنكم أمهات عراقيات بعزيمة 😂',w:1},
+ {id:'closed',e:'🙈',n:'غمّض عيونك',d:'اللي يجاوب يسد عيونه وهو يحچي',w:.8});
 const AVATARS = ['😎','🤠','🥸','🤡','👻','🐸','🐵','🦁','🐼','🦊','🐯','🐨','🤖','👽','🧔','👩','🧕','👳','🥷','🧙','🦄','🐙','🍉','🌶️','🐧','🦖','👑','🍕'];
 
 /* ============================ UTIL ============================ */
@@ -753,9 +810,9 @@ const store={get(k,d){try{const v=localStorage.getItem('dakheel_'+k);return v?JS
 const uid=()=>Math.random().toString(36).slice(2,9);
 
 let players = store.get('players',[]);
-const DEF_SETTINGS={timer:45,qRounds:1,voteMode:'secret',showCat:true,sound:true,vibrate:true,mode:'classic',outsiders:1,random:false,twists:false,matchLen:5,v:3};
+const DEF_SETTINGS={timer:45,qRounds:1,voteMode:'secret',showCat:true,sound:true,vibrate:true,mode:'classic',outsiders:1,random:false,twists:true,matchLen:5,v:4};
 let settings = Object.assign({},DEF_SETTINGS, store.get('settings',{}));
-if(settings.v!==3){settings.random=false;settings.twists=false;settings.v=3}
+if(!(settings.v>=3)){settings.random=false;settings.v=3}if(settings.v===3){settings.twists=true;settings.v=4}
 let match = store.get('match',null);
 let recentWords = store.get('recent',[]);
 const wpick=a=>{let t=a.reduce((s,x)=>s+(x.w||1),0)*Math.random();for(const x of a){t-=(x.w||1);if(t<=0)return x}return a[a.length-1]};
@@ -845,7 +902,7 @@ const V={},M={},A={};
 
 V.home=()=>`
  <div class="logo"><span class="logo-emoji">🎉</span><h1>شلة الجودة</h1><div class="sub">ألعاب الجمعة والضحك والفوضى 😂</div><p class="tag" id="tag">${rnd(TAGLINES)}</p></div>
- <button class="feature" data-a="start"><span class="e">🤡</span><span><b>برّا السالفة</b><small>اللعبة الأساسية • منو منكم ما يدري شنو السالفة؟</small></span><span class="go">⬅️</span></button>
+ <button class="feature" data-a="start"><span class="e">🤡</span><span><b>برّا السالفة</b><small>اللعبة الأساسية • ${allCats().length} فئة و${allCats().reduce((a,c)=>a+c.words.length,0)} كلمة 🔥</small></span><span class="go">⬅️</span></button>
  ${match&&!match.done&&match.round>0&&players.length>=3?`<button class="btn small ghost" data-a="startRound">▶️ كمّل مباراة برّا السالفة (الجولة ${match.round+1}${match.len?' من '+match.len:''})</button>`:''}
  <div class="row" style="align-items:center"><h3 style="flex:1">🎮 ألعاب الشلة (${GAMES.length+1} لعبة)</h3><button class="btn small primary" style="flex:none;width:auto" data-a="surprise">🎲 فاجئني</button></div>
  ${SECS.map(([k,t])=>`<h3 class="sec-h">${t}</h3><div class="mgrid home">${GAMES.filter(g=>g.sec===k).map(g=>`<button class="mini" style="background:${g.bg};${g.ink?'color:'+g.ink:''}" data-a="game" data-v="${g.id}"><span class="e">${g.e}</span><b>${g.n}</b><small>${g.d}${g.min>1?` • 👥 ${'٠١٢٣٤٥٦٧٨٩'[g.min]} وأكثر`:''}</small></button>`).join('')}</div>`).join('')}
@@ -881,7 +938,7 @@ V.setup=()=>{
  const r=settings.random;
  return `
  <h2>🗂️ اختاروا الفئات</h2>
- <p class="center muted">الكلمة ومنو برّا السالفة ينختارون عشوائياً 🎲</p>
+ <p class="center muted">الكلمة ومنو برّا السالفة ينختارون عشوائياً كل جولة 🎲<br>عدنا <b style="color:var(--pri)">${cats.length}</b> فئة و<b style="color:var(--pri)">${cats.reduce((a,c)=>a+c.words.length,0)}</b> كلمة 😎</p>
  <div class="row"><button class="btn small" data-a="catAll">✅ الكل</button><button class="btn small" data-a="catNone">❌ ولا شي</button><button class="btn small cyan" data-a="customCat">➕ فئة خاصة</button></div>
  <div class="cgrid">${cats.map(c=>`<button class="cat ${sel.includes(c.id)?'on':''}" data-a="toggleCat" data-v="${c.id}"><span class="e">${c.emoji}</span>${esc(c.name)}${c.custom?' ✏️':''}</button>`).join('')}</div>
  <div class="card opt"><label>🎭 نوع اللعب</label>
@@ -904,7 +961,7 @@ V.pick=()=>`<h2>🎲 الحظ يختار منو برّا السالفة...</h2>
  <div id="slotBtns" style="display:none;flex-direction:column;gap:10px"><button class="btn big primary" data-a="go" data-v="reveal">🎴 وزّع البطاقات</button></div>`;
 M.pick=()=>{const cells=[...document.querySelectorAll('.pc')];let delay=55,last=-1;
  const done=()=>{cells.forEach(c=>{c.classList.remove('hl');c.classList.add('hid');c.querySelector('.a').textContent='🤫'});sfx('boing');vib(120);
-  const hideCat=!R.showCat&&R.mode==='classic';const t=R.twist;const two=R.outsiders.length>1;
+  const hideCat=!R.showCat&&R.mode==='classic';const t=R.tshow||R.twist;const two=R.outsiders.length>1;
   $('#pickInfo').innerHTML=`<div class="card twist" style="border-color:var(--pri)"><span class="e">🤡</span><h3>انختار بالسر!</h3><p>${two?'ثنين منكم صاروا':'واحد منكم صار'} برّا السالفة... ${R.mode==='undercover'?'وهو نفسه ما يدري! 😂':'ومحد يعرف غيره 😏'}</p><p class="muted">الفئة: ${hideCat?'🔒 سرّية':R.cat.emoji+' '+esc(R.cat.name)} • ${R.mode==='classic'?'🤡 كلاسيك':'🥸 المتخفي'}</p></div>${t.id!=='none'?`<div class="card twist"><span class="e">${t.e}</span><h3>🎁 ${t.n}</h3><p>${t.d}</p></div>`:''}`;
   if(t.id!=='none'){sfx('win');confetti(60,[t.e,'🎁'])}$('#slotBtns').style.display='flex'};
  const step=()=>{cells.forEach(c=>c.classList.remove('hl'));let j;do{j=Math.floor(Math.random()*cells.length)}while(j===last&&cells.length>1);last=j;cells[j].classList.add('hl');sfx('tick');delay*=1.13;
@@ -917,11 +974,11 @@ V.reveal=()=>{
   <div class="pass card"><div class="bigav">${p.av}</div><h2>مرّر الجهاز لـ ${esc(p.name)}</h2><p class="muted">${rnd(PASS_LINES)}</p><p class="pill" style="margin-top:8px">${R.ri+1} / ${R.order.length}</p></div>
   <div class="flip" data-a="flipCard"><div class="flip-inner"><div class="face back"><span class="q">❓</span>اضغط وشوف سرّك</div><div class="face front"></div></div></div>`;
  let front;
- if(isOut&&R.mode==='classic') front=`<div class="face front out"><span class="emo">🤡</span><div class="word">انت برّا السالفة!</div>${R.twist.id==='letter'?`<p>🔤 أول حرف: <b style="font-size:34px">${esc([...R.word][0])}</b></p>`:''}${R.showCat?`<p>الفئة: <b>${R.cat.emoji} ${esc(R.cat.name)}</b></p>`:''}<p>اندمج وياهم وحاول تعرف الكلمة من أسئلتهم 🤫</p></div>`;
- else { const w=isOut?R.decoy:R.word; front=`<div class="face front"><span class="pill" style="color:#2a1300;border-color:#0002">${R.cat.emoji} ${esc(R.cat.name)}</span><div class="word">${esc(w)}</div><p>انت داخل السالفة 😏<br>لا تفضح الكلمة، وفتّش عن اللي برّا السالفة!</p></div>`;}
+ if(isOut&&R.mode==='classic') front=`<div class="face front out"><span class="emo">🤡</span><div class="word">انت برّا السالفة!</div>${R.twist.id==='letter'?`<p>🔤 أول حرف: <b style="font-size:34px">${esc([...R.word][0])}</b></p>`:''}${R.showCat?`<p>الفئة: <b>${R.cat.emoji} ${esc(R.cat.name)}</b></p>`:''}<p>اندمج وياهم وحاول تعرف الكلمة من أسئلتهم 🤫</p><p class="tip">💡 ${rnd(OUT_TIPS)}</p></div>`;
+ else { const w=isOut?R.decoy:R.word; front=`<div class="face front"><span class="pill" style="color:#2a1300;border-color:#0002">${R.cat.emoji} ${esc(R.cat.name)}</span><div class="word">${esc(w)}</div><p>انت داخل السالفة 😏<br>لا تفضح الكلمة، وفتّش عن اللي برّا السالفة!</p><p class="tip">💡 ${rnd(IN_TIPS)}</p></div>`;}
  return `
   <div class="center"><h3>${p.av} ${esc(p.name)}</h3></div>
-  <div class="flip on"><div class="flip-inner"><div class="face back"></div>${front}</div></div>
+  <div class="flip on" style="height:420px"><div class="flip-inner"><div class="face back"></div>${front}</div></div>
   <button class="btn big primary" data-a="nextReveal">🙈 خبّيتها، ${R.ri+1<R.order.length?'التالي':'يلا نبدأ'}</button>`;
 };
 
@@ -937,9 +994,10 @@ V.questions=()=>{
  return `
  <div class="row" style="align-items:center"><span class="pill" style="flex:none">سؤال ${R.qi+1} من ${tot}</span><div class="progress"><i style="width:${(R.qi)/tot*100}%"></i></div></div>
  <div class="qpair"><div class="qp"><div class="a">${pa.av}</div><div class="n">${esc(pa.name)}</div><small class="muted">يسأل</small></div><div class="arrow">⬅️</div><div class="qp"><div class="a">${pb.av}</div><div class="n">${esc(pb.name)}</div><small class="muted">يجاوب</small></div></div>
- ${R.twist.id!=='none'?`<span class="pill twistpill">${R.twist.e} ${R.twist.n}: ${R.twist.d}</span>`:''}
+ ${(R.tshow||R.twist).id!=='none'?`<span class="pill twistpill">${(R.tshow||R.twist).e} ${(R.tshow||R.twist).n}: ${(R.tshow||R.twist).d}</span>`:''}
  ${R.timer?`<div class="ring" id="ring"><svg width="120" height="120"><circle cx="60" cy="60" r="52" stroke="rgba(0,0,0,.3)" stroke-width="12" fill="none"/><circle id="rc" cx="60" cy="60" r="52" stroke="#30e3ca" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear, stroke .3s"/></svg><b id="rt">${R.timer}</b></div>`:''}
  <div class="hint">💡 اقتراح سؤال: <span id="qh">${rnd(Q_HINTS)}</span> <button class="btn small" style="width:auto;margin-top:8px" data-a="newHint">🔀 غيره</button></div>
+ <div class="react">${REACTS.map((r,i)=>`<button data-a="react" data-v="${i}" aria-label="تفاعل">${r[0]}</button>`).join('')}</div>
  <button class="btn big primary" data-a="nextQ">${R.qi+1<tot?'السؤال الجاي ⬅️':'خلصنا ✅'}</button>
  <button class="btn small ghost" data-a="go" data-v="qend">⏩ عرفناه! نروح للتصويت</button>`};
 M.questions=()=>{if(!R.timer)return;let left=R.timer;const rc=$('#rc'),rt=$('#rt'),ring=$('#ring');
@@ -957,30 +1015,34 @@ V.qend=()=>`
 V.vote=()=>{
  if(settings.voteMode==='group') return `
   <h2>🗳️ اتفقوا على واحد!</h2><p class="center muted">تناقشوا، تعاركوا، وبعدين اضغطوا على المتهم 👇</p>
-  <div class="vgrid">${players.map(p=>`<button class="vbtn" data-a="groupVote" data-v="${p.id}"><span class="a">${p.av}</span>${esc(p.name)}</button>`).join('')}</div>`;
+  <div class="vgrid">${players.map(p=>`<button class="vbtn" data-a="groupVote" data-v="${p.id}"><span class="a">${p.av}</span>${esc(p.name)}</button>`).join('')}${settings.twists?`<button class="vbtn" data-a="groupVote" data-v="__none"><span class="a">🤷</span>ماكو أحد برّا السالفة</button>`:''}</div>`;
  const v=pById(R.voters[R.vi]);
  if(!R.vready) return `
   <div class="pass card"><div class="bigav">${v.av}</div><h2>دور ${esc(v.name)} يصوّت</h2><p class="muted">التصويت سرّي! الباقين ولّوا وجوهكم 🙈</p><p class="pill" style="margin-top:8px">${R.vi+1} / ${R.voters.length}</p></div>
   <button class="btn big primary" data-a="voteReady">أنا ${esc(v.name)}، جاهز 🫡</button>`;
  return `
   <h2>${v.av} منو برّا السالفة برأيك؟</h2>
-  <div class="vgrid">${players.filter(p=>p.id!==v.id).map(p=>`<button class="vbtn" data-a="castVote" data-v="${p.id}"><span class="a">${p.av}</span>${esc(p.name)}</button>`).join('')}</div>`;
+  <div class="vgrid">${players.filter(p=>p.id!==v.id).map(p=>`<button class="vbtn" data-a="castVote" data-v="${p.id}"><span class="a">${p.av}</span>${esc(p.name)}</button>`).join('')}${settings.twists?`<button class="vbtn" data-a="castVote" data-v="__none"><span class="a">🤷</span>ماكو أحد برّا السالفة</button>`:''}</div>`;
 };
 
 V.voteRes=()=>{
  if(!R.vrShown) return `<div style="margin:auto 0;display:flex;flex-direction:column;gap:16px"><div class="drum">🥁</div><h2>ونشوف منو المتّهم...</h2></div>`;
  const tally=R.tally;const max=Math.max(1,...Object.values(tally));
- const rows=players.slice().sort((a,b)=>(tally[b.id]||0)-(tally[a.id]||0)).map(p=>`<div class="bar"><span class="n">${pTag(p)}</span><span class="t"><i data-w="${(tally[p.id]||0)/max*100}"></i></span><span class="c">${tally[p.id]||0}</span></div>`).join('');
- const acc=R.accused?pById(R.accused):null;
+ const keys=players.map(p=>p.id).concat(tally.__none?['__none']:[]);const lbl=k=>k==='__none'?'🤷 ماكو أحد':pTag(pById(k));
+ const rows=keys.sort((a,b)=>(tally[b]||0)-(tally[a]||0)).map(k=>`<div class="bar"><span class="n">${lbl(k)}</span><span class="t"><i data-w="${(tally[k]||0)/max*100}"></i></span><span class="c">${tally[k]||0}</span></div>`).join('');
+ const acc=R.accused&&R.accused!=='__none'?pById(R.accused):null;
  return `<h2>📊 نتيجة التصويت</h2><div class="card" style="display:flex;flex-direction:column;gap:8px">${rows}</div>
-  <div class="card center">${acc?`<p>المتّهم الأول:</p><h3 style="font-size:32px">${pTag(acc)}</h3>`:`<h3>تعادل! 🤷 ما اتفقتوا على أحد</h3><p class="muted">واللي برّا السالفة يضحك بقلبه 😏</p>`}</div>
+  <div class="card center">${R.accused==='__none'?`<h3>🤷 الشلة گالت: ماكو أحد برّا السالفة!</h3><p class="muted">جريئين... نشوف إذا صح 😏</p>`:acc?`<p>المتّهم الأول:</p><h3 style="font-size:32px">${pTag(acc)}</h3>`:`<h3>تعادل! 🤷 ما اتفقتوا على أحد</h3><p class="muted">واللي برّا السالفة يضحك بقلبه 😏</p>`}</div>
   <button class="btn big pink" data-a="go" data-v="unmask">😱 اكشف منو برّا السالفة</button>`;
 };
 M.voteRes=()=>{if(!R.vrShown){sfx('drum');vib([50,50,50,50,50,50,300]);T(()=>{R.vrShown=true;render()},2500)}else T(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),60)};
 
 V.unmask=()=>{
  const outs=R.outsiders.map(pById);const caught=R.caught.length>0;
- const acc=R.accused?pById(R.accused):null;const wrong=acc&&!R.outsiders.includes(acc.id);
+ const acc=R.accused&&R.accused!=='__none'?pById(R.accused):null;const wrong=acc&&!R.outsiders.includes(acc.id);
+ if(!outs.length)return `<div class="unmask card"><div class="who">😂</div><h2>ماكو أحد برّا السالفة!</h2><p style="font-weight:800">كلكم كنتوا داخل السالفة... والشكوك أكلتكم 😂</p></div>
+ <div class="verdict center ${R.accused==='__none'?'good':'bad'}">${R.accused==='__none'?'🧠 كشفتوا المقلب! اللي صوّت «ماكو أحد» +٣':acc?`😭 ظلمتوا ${esc(acc.name)} وهو داخل السالفة!`:'🤷 ولا حتى اتفقتوا على أحد!'}</div>
+ <button class="btn big primary" data-a="noOutDone">🏆 النتائج</button>`;
  return `<div class="unmask card">
   <p class="muted">${outs.length>1?'اللي برّا السالفة كانوا':'اللي برّا السالفة كان'}...</p>
   <div class="who">${outs.map(p=>p.av).join(' ')}</div>
@@ -992,7 +1054,7 @@ V.unmask=()=>{
  ${wrong?`<p class="center muted" style="font-weight:700">${rnd(WRONG_ACCUSE).replace('{n}',esc(acc.name))}</p>`:''}
  <button class="btn big primary" data-a="startGuess">🎯 اللي برّا السالفة يخمّن الكلمة</button>`;
 };
-M.unmask=()=>{if(R.caught.length){sfx('win');confetti(120,['🚨','🤡','😂'])}else{sfx('fail');confetti(60,['🦊','😏','🕶️'])}vib(300)};
+M.unmask=()=>{if(!R.outsiders.length){sfx(R.accused==='__none'?'win':'honk');confetti(140,['😂','🤷','🎭']);vib(300);return}if(R.caught.length){sfx('win');confetti(120,['🚨','🤡','😂'])}else{sfx('fail');confetti(60,['🦊','😏','🕶️'])}vib(300)};
 
 V.guess=()=>{
  const id=R.outsiders[R.gi];const p=pById(id);const opts=R.opts[id];const res=R.gres[id];
@@ -1003,6 +1065,13 @@ V.guess=()=>{
   <button class="btn big primary" data-a="afterGuess">${R.gi+1<R.outsiders.length?'الثاني ⬅️':'🏆 النتائج'}</button>`:''}`;
 };
 
+function roundAwards(){const aw=[];const nm=id=>pById(id)?esc(pById(id).name):'';
+ const sharp=Object.entries(R.votes).filter(([v,t])=>!R.outsiders.includes(v)&&(R.outsiders.includes(t)||(!R.outsiders.length&&t==='__none'))).map(([v])=>v).filter(pById);
+ if(sharp.length)aw.push(['🦅','عيونه صقر',sharp.map(nm).join('، ')]);
+ const t=R.tally||{};const inn=players.filter(p=>!R.outsiders.includes(p.id)&&(t[p.id]||0)>=2).sort((a,b)=>t[b.id]-t[a.id])[0];if(inn)aw.push(['😭','المظلوم',`${esc(inn.name)} (${t[inn.id]} أصوات وهو بريء)`]);
+ R.outsiders.forEach(id=>{if(!R.caught.includes(id))aw.push(['🦊','الثعلب',nm(id)]);if(R.gres[id])aw.push(['🧠','عبقري التخمين',nm(id)]);if(R.caught.includes(id)&&!R.gres[id])aw.push(['🤡','انكشف وما عرفها',nm(id)])});
+ if(!R.outsiders.length)aw.push(['🎭','مقلب الجولة','ماكو أحد كان برّا السالفة!']);
+ return aw.length?`<div class="card awards"><h3>🏅 ألقاب الجولة</h3>${aw.map(a=>`<div class="aw"><span class="e">${a[0]}</span><span>${a[1]}: <span class="muted">${a[2]}</span></span></div>`).join('')}</div>`:''}
 V.results=()=>{
  const sorted=players.slice().sort((a,b)=>mp(b.id)-mp(a.id));
  const loser=R.loser?pById(R.loser):null;
@@ -1011,6 +1080,7 @@ V.results=()=>{
  ${R.twist.id!=='none'?`<span class="pill twistpill">${R.twist.e} ${R.twist.n}</span>`:''}
  <div class="secret"><small>الكلمة السرية كانت</small><div class="word">${R.cat.emoji} ${esc(R.word)}</div></div>
  <div class="lb">${sorted.map((p,i)=>`<div class="lbi ${i===0?'first':''}"><span class="r">${i===0?'👑':i+1}</span><span class="a">${p.av}</span><span class="n">${esc(p.name)}${R.outsiders.includes(p.id)?' 🤡':''}<br><span class="rk">${rankOf(p.score)[1]} ${rankOf(p.score)[2]} • ${p.score}⭐ بالمجموع</span></span>${R.pts[p.id]?`<span class="d">+${R.pts[p.id]}</span>`:''}<span class="s">${mp(p.id)}</span></div>`).join('')}</div>
+ ${roundAwards()}
  <div class="card"><p class="muted" style="font-size:14px">⭐ النقاط: صوّت صح على اللي برّا السالفة +٢ • اللي برّا السالفة يفلت +٣ • اللي برّا السالفة يعرف الكلمة +٢${R.twist.id==='double'?' • 💰 كلشي ×٢ هالجولة':''}${R.twist.id==='jackpot'?' • 🎰 اللي برّا السالفة الفالت +٦':''}</p></div>
  ${match.done?`<button class="btn big primary" data-a="go" data-v="final">🏁 النتيجة النهائية!</button>`:`<button class="btn big primary" data-a="startRound">🔁 جولة جديدة</button>`}
  ${loser?`<button class="btn pink" data-a="wheelFor" data-v="${loser.id}">🎡 دولاب العقاب لـ ${esc(loser.name)} ${loser.av}</button>`:''}
@@ -1083,6 +1153,7 @@ V.howto=()=>`<h2>📖 شلون نلعب؟</h2>
   <li>🎡 الخسران يلف دولاب العقاب 😈</li>
  </ol></div>
  <div class="card"><h3>🥸 مود المتخفي</h3><p>اللي برّا السالفة ياخذ كلمة <b>قريبة</b> من نفس الفئة وما يدري إنه برّاها! يجاوب بثقة وهو غلطان 😂</p></div>
+ <div class="card"><h3>🎁 المفاجآت</h3><p>إذا المفاجآت شغّالة، تطلع كل جولة مفاجأة مضحكة: جولة الشياب 👴، جولة الإشارات 🤐، نشرة الأخبار 🎙️، نقاط مضاعفة 💰... وأحياناً مقلب سري: <b>ماكو أحد برّا السالفة!</b> 🤷 اللي يصوّت «ماكو أحد» صح ياخذ +٣</p></div>
  <div class="card"><h3>⭐ النقاط</h3><p>تصويت صح على اللي برّا السالفة: +٢<br>اللي برّا السالفة يفلت: +٣<br>اللي برّا السالفة يخمّن الكلمة صح: +٢</p></div>
  <h2 style="margin-top:8px">🎮 ألعاب الشلة</h2>
  ${GAMES.map(g=>`<div class="card"><h3>${g.e} ${g.n}${g.min?` <small class="muted">(${'٠١٢٣٤٥٦٧٨٩'[g.min]} لاعبين أو أكثر)</small>`:''}</h3><p>${HOWTO[g.id]}</p></div>`).join('')}
@@ -2337,13 +2408,15 @@ function buildRound(){
  const cat=rnd(pool);let fresh=cat.words.filter(w=>!recentWords.includes(cat.id+':'+w));if(!fresh.length)fresh=cat.words;
  const word=rnd(fresh);recentWords=[cat.id+':'+word].concat(recentWords).slice(0,120);
  const decoy=rnd(cat.words.filter(w=>w!==word))||word;
- const outsiders=shuffle(players.map(p=>p.id)).slice(0,k);
+ let cand=shuffle(players.map(p=>p.id));const lastOut=TMP.lastOut||[];if(players.length>3){const fr=cand.filter(id=>!lastOut.includes(id));if(fr.length>=k)cand=fr.concat(cand.filter(id=>lastOut.includes(id)))}
+ const outsiders=twist.id==='nobody'?[]:cand.slice(0,k);TMP.lastOut=outsiders;
  const q=[];for(let r=0;r<settings.qRounds;r++){const o=shuffle(players.map(p=>p.id));o.forEach((id,i)=>q.push([id,o[(i+1)%o.length]]))}
- R={cat,word,decoy,outsiders,mode,twist,timer:twist.id==='speed'?15:settings.timer,showCat:twist.id==='blind'?false:settings.showCat,
+ R={cat,word,decoy,outsiders,mode,twist,tshow:twist.secret?TWISTS[0]:twist,timer:twist.id==='speed'?15:settings.timer,showCat:twist.id==='blind'?false:settings.showCat,
   order:shuffle(players.map(p=>p.id)),ri:0,shown:false,q,qi:0,votes:{},voters:shuffle(players.map(p=>p.id)),vi:0,vready:false,opts:{},gres:{},gpick:{},gi:0};
  save();return true}
 A.flipCard=()=>{if(R.shown)return;R.shown=true;sfx('flip');vib(40);render()};
 A.nextReveal=()=>{R.shown=false;R.ri++;if(R.ri>=R.order.length)go('qintro');else render()};
+A.react=v=>{const r=REACTS[+v];if(!r)return;sfx(r[1]);confetti(25,[r[0]]);vib(30)};
 A.newHint=()=>{const h=$('#qh');if(h)h.textContent=rnd(Q_HINTS)};
 A.nextQ=()=>{R.qi++;if(R.qi>=R.q.length)go('qend');else go('questions')};
 A.moreQ=()=>{const o=shuffle(players.map(p=>p.id));o.forEach((id,i)=>R.q.push([id,o[(i+1)%o.length]]));go('questions')};
@@ -2353,12 +2426,13 @@ A.castVote=id=>{const v=R.voters[R.vi];R.votes[v]=id;sfx('pop');vib(30);R.vi++;R
 A.groupVote=id=>{players.forEach(p=>{if(p.id!==id)R.votes[p.id]=id});tallyVotes()};
 function tallyVotes(){const t={};Object.values(R.votes).forEach(id=>t[id]=(t[id]||0)+1);R.tally=t;const max=Math.max(0,...Object.values(t));const tops=Object.keys(t).filter(id=>t[id]===max);
  R.accused=(tops.length===1&&max>0)?tops[0]:null;R.caught=R.accused&&R.outsiders.includes(R.accused)?[R.accused]:[];R.vrShown=false;go('voteRes')}
+A.noOutDone=()=>{scoreRound();go('results')};
 A.startGuess=()=>{R.outsiders.forEach(id=>{const others=shuffle(R.cat.words.filter(w=>w!==R.word)).slice(0,11);R.opts[id]=shuffle(others.concat(R.word))});R.gi=0;go('guess')};
 A.pickGuess=w=>{const id=R.outsiders[R.gi];if(R.gres[id]!==undefined)return;const ok=w===R.word;R.gres[id]=ok;R.gpick[id]=w;if(ok){sfx('win');confetti(100,['🧠','🦊','✨'])}else{sfx('fail');vib([100,50,100])}render()};
 A.afterGuess=()=>{R.gi++;if(R.gi<R.outsiders.length)render();else{scoreRound();go('results')}};
 function scoreRound(){if(R.scored)return;R.scored=true;const pts={};players.forEach(p=>pts[p.id]=0);
  const before={};players.forEach(p=>before[p.id]=rankOf(p.score));const mult=R.twist.id==='double'?2:1;const esc3=R.twist.id==='jackpot'?6:3;
- Object.entries(R.votes).forEach(([v,t])=>{if(!R.outsiders.includes(v)&&R.outsiders.includes(t)){pts[v]+=2;const p=pById(v);if(p)p.st.votes++}});
+ Object.entries(R.votes).forEach(([v,t])=>{if(!R.outsiders.includes(v)&&R.outsiders.includes(t)){pts[v]+=2;const p=pById(v);if(p)p.st.votes++}if(!R.outsiders.length&&t==='__none'){pts[v]+=3;const p=pById(v);if(p)p.st.votes++}});
  R.outsiders.forEach(id=>{const p=pById(id);if(!p)return;p.st.out++;if(R.caught.includes(id)){p.st.caught++;gstats.caught++}else{pts[id]+=esc3;p.st.escaped++;gstats.escaped++}if(R.gres[id]){pts[id]+=2;p.st.guessed++;gstats.guessed++}});
  players.forEach(p=>{pts[p.id]*=mult;p.score+=pts[p.id];match.pts[p.id]=(match.pts[p.id]||0)+pts[p.id]});R.pts=pts;gstats.rounds++;
  match.round++;if(match.len&&match.round>=match.len)match.done=true;
@@ -2404,8 +2478,8 @@ A.confirmWipe=()=>{players=[];customCats=[];selCats=null;gstats={rounds:0,caught
 let wakeLock=null;function keepAwake(){try{if(navigator.wakeLock&&!wakeLock)navigator.wakeLock.request('screen').then(l=>{wakeLock=l;l.addEventListener('release',()=>{wakeLock=null})}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const a=el.dataset.a;if(!A[a])return;keepAwake();
- if(performance.now()-lastRender<380&&!el.closest('#ov')&&!['toggleSound','home','letPt','drawCol','drawSize','drawClear','chOk','chSkip','newHint','stAns','wqAns','fsTap','dqAns','emoAdd','emoDel','mpCfg','mpOpt','bombPass','tbOk','tbSkip','lieV','wyrPick','boomPeek','tenStop'].includes(a))return;
- if(!['spin','toggleSound','addPlayer','cycleAv','flipCard','castVote','pickGuess','chOk','chSkip','tdGo','tdPick','likelyGo','letPt','drawCol','mafAct','frHot','frGuess','drawWin','clsSubmit','stAns','wqAns','fsTap','dqAns','emoAdd','mpAct','mpCast','bombPass','tbOk','tbSkip','wyrPick','tenStop','hlGuess'].includes(a))sfx('click');A[a](el.dataset.v,el)});
+ if(performance.now()-lastRender<380&&!el.closest('#ov')&&!['toggleSound','home','letPt','drawCol','drawSize','drawClear','chOk','chSkip','newHint','react','stAns','wqAns','fsTap','dqAns','emoAdd','emoDel','mpCfg','mpOpt','bombPass','tbOk','tbSkip','lieV','wyrPick','boomPeek','tenStop'].includes(a))return;
+ if(!['spin','toggleSound','addPlayer','cycleAv','flipCard','castVote','pickGuess','chOk','chSkip','tdGo','tdPick','likelyGo','letPt','drawCol','mafAct','frHot','frGuess','drawWin','clsSubmit','react','stAns','wqAns','fsTap','dqAns','emoAdd','mpAct','mpCast','bombPass','tbOk','tbSkip','wyrPick','tenStop','hlGuess'].includes(a))sfx('click');A[a](el.dataset.v,el)});
 
 render();
 cloudLoad();
