@@ -343,6 +343,22 @@ details.card p{font-size:14px;margin:2px 0}
 .awards{display:flex;flex-direction:column;gap:6px}
 .awards .aw{display:flex;gap:10px;align-items:center;font-weight:800}
 .awards .aw .e{font-size:26px}
+/* v13 trio games */
+.ladder{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;direction:ltr}
+.ladder span{min-width:30px;padding:3px 6px;border-radius:9px;background:rgba(0,0,0,.25);font-weight:800;font-size:13px;text-align:center}
+.ladder .ok{background:var(--green);color:#063014}
+.ladder .cur{background:#ffcc00;color:#2a1300;transform:scale(1.15)}
+.ladder .safe{outline:2px dashed #30e3ca}
+.ynclock{font-family:'Lalezar';font-size:84px;line-height:1.1}
+.stduel{display:flex;align-items:center;justify-content:space-around;gap:8px;text-align:center}
+.stduel div{display:flex;flex-direction:column;font-size:48px}
+.stduel b{font-size:16px}
+.stduel span{font-size:26px}
+.ddfaces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ddfaces span{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:28px;display:flex;flex-direction:column}
+.ddfaces small{font-size:13px;font-weight:800}
+.ddface{font-size:84px;text-align:center;line-height:1.1}
+.topvote{border:2px solid #ffcc00 !important}
 @media (max-width:360px){.cgrid{grid-template-columns:repeat(2,1fr)}.ggrid{grid-template-columns:repeat(2,1fr)}.logo h1{font-size:56px}}
 </style>
 </head>
@@ -488,10 +504,32 @@ const GAMES=[
  {id:'wrongq',e:'🙃',n:'جاوب غلط!',d:'أسئلة سهلة... جاوبها غلط',min:3,go:'wqPlay',sec:'dumb',bg:'linear-gradient(160deg,#84cc16,#3f6212)',ink:'#1a2e05'},
  {id:'fish',e:'🐟',n:'ذاكرة السمكة',d:'عيد الألوان بالترتيب',min:3,go:'fsPlay',sec:'dumb',bg:'linear-gradient(160deg,#06b6d4,#1e3a8a)'},
  {id:'dumbvote',e:'🗳️',n:'انتخابات الغباء',d:'صوّتوا على الغبي الرسمي',min:3,go:'dvIntro',sec:'dumb',bg:'linear-gradient(160deg,#737373,#262626)'},
+ {id:'judge',e:'⚖️',n:'القاضي',d:'اقنع القاضي بأي طريقة',min:3,go:'jdgPlay',sec:'trio',bg:'linear-gradient(160deg,#a16207,#422006)'},
+ {id:'mill',e:'💰',n:'مليونير الشلة',d:'١٠ أسئلة ووسائل مساعدة',min:3,go:'milPlay',sec:'trio',bg:'linear-gradient(160deg,#4338ca,#0f172a)'},
+ {id:'finish',e:'✍️',n:'كمّل الجملة',d:'أضحك نهاية تفوز',min:3,go:'fnsPlay',sec:'trio',bg:'linear-gradient(160deg,#f472b6,#831843)'},
+ {id:'yesno',e:'🚫',n:'لا إي ولا لا',d:'٦٠ ثانية بدون «إي» و«لا»',min:3,go:'ynPlay',sec:'trio',bg:'linear-gradient(160deg,#ef4444,#450a0a)'},
+ {id:'ddice',e:'🎲',n:'زار التحديات',d:'صراحة، تحدي، عقاب... الزار يقرر',min:3,go:'ddPlay',sec:'trio',bg:'linear-gradient(160deg,#22c55e,#14532d)'},
+ {id:'story',e:'📖',n:'قصة الشلة',d:'قصة مجنونة سطر بسطر',min:3,go:'styPlay',sec:'trio',bg:'linear-gradient(160deg,#0ea5e9,#0c4a6e)'},
+ {id:'imit',e:'🎭',n:'تحدي التقليد',d:'منو أحسن ممثل بالشلة؟',min:3,go:'imiPlay',sec:'trio',bg:'linear-gradient(160deg,#a855f7,#3b0764)'},
+ {id:'bid',e:'📢',n:'أگدر أذكر!',d:'زايد على نفسك وورينا',min:3,go:'bidPlay',sec:'trio',bg:'linear-gradient(160deg,#f59e0b,#78350f)',ink:'#1f1300'},
+ {id:'q20',e:'❓',n:'عشرين سؤال',d:'إي لو لا... واحزرها',min:3,go:'qqPlay',sec:'trio',bg:'linear-gradient(160deg,#14b8a6,#134e4a)'},
+ {id:'stare',e:'😐',n:'مسابقة البحلقة',d:'أول واحد يضحك يخسر',min:3,go:'bhlPlay',sec:'trio',bg:'linear-gradient(160deg,#64748b,#0f172a)'},
+ {id:'ttruth',e:'🤥',n:'حقيقتين وچذبة',d:'اكشف الچذبة من وجهه',min:3,go:'ttlPlay',sec:'trio',bg:'linear-gradient(160deg,#fb7185,#4c0519)'},
 ];
 GAMES.forEach(g=>{if(!(g.min>=3))g.min=3});
-const SECS=[['iraq','🇮🇶 ألعاب عراقية'],['dumb','🤪 ألعاب الغباء: منو الغبي بالشلة؟'],['party','🎪 ألعاب الحفلة'],['deceive','🕵️ الشك والخداع'],['speed','⚡ السرعة والحماس'],['brain','🧠 الذكاء والكلمات'],['fun','😂 الضحك والعقاب']];
+const SECS=[['iraq','🇮🇶 ألعاب عراقية'],['trio','👥 تحدي وضحك (تنلعب بـ٣)'],['dumb','🤪 ألعاب الغباء: منو الغبي بالشلة؟'],['party','🎪 ألعاب الحفلة'],['deceive','🕵️ الشك والخداع'],['speed','⚡ السرعة والحماس'],['brain','🧠 الذكاء والكلمات'],['fun','😂 الضحك والعقاب']];
 const HOWTO={
+ judge:'كل جولة واحد يصير القاضي ⚖️ ويطلع موقف. الباقين عدهم دقيقة يقنعونه بأي طريقة (حچي، تمثيل، رشوة وهمية 😂). القاضي يختار الأحسن وياخذ +٢. القاضي يتبدل كل جولة.',
+ mill:'واحد يكعد على كرسي المليونير ويجاوب ١٠ أسئلة كل وحدة أصعب (١ ← ٥٠ نقطة). عنده ٣ وسائل مساعدة: ✂️ ٥٠:٥٠، 👥 اسأل الشلة، 🔀 بدّل السؤال. يگدر ينسحب بأي وقت وياخذ نقاطه، وإذا غلط يرجع لآخر نقطة مضمونة (٨ بعد السؤال الخامس).',
+ finish:'تطلع بداية جملة، وكل واحد يكمّلها بالسر بأضحك نهاية. الأجوبة تنقرا بدون أسماء، وكل واحد يصوّت بالسر لأضحك جواب (مو جوابه). كل صوت = +١.',
+ yesno:'واحد على الكرسي الساخن والباقين يمطرونه أسئلة سريعة ٦٠ ثانية. ممنوع يگول «إي» أو «لا» أو «آه» أو «أكيد». إذا گالها اضغطوا 💥. إذا صمد ٦٠ ثانية ياخذ +٣، وإذا انفجر ياخذ نقطة لكل ٢٠ ثانية صمدها.',
+ ddice:'كل واحد يرمي الزار: 🗣️ صراحة، 🔥 تحدي، 🎭 قلّد، 💀 عقاب، 🎁 مكافأة (+٢)، 🎰 الحظ (جاكبوت، سرقة نقطة، لو نحس). إذا سويتها +١، وإذا هربت تنكتب 🐔 دجاجة.',
+ story:'تبدي قصة بسطر، وكل واحد يكمّل سطر وهو يشوف بس آخر سطر. بس لازم يستخدم كلمة غريبة يفرضها عليه الحظ 😈. بالآخر تنقرا القصة كاملة وتختارون أضحك سطر (+٢).',
+ imit:'يطلع شي لازم الكل يقلّده (مثلاً سايق التكسي لما تگله غالي). كل واحد عنده ٢٠ ثانية، وبعدين تصوّتون بالسر لأحسن تقليد. كل صوت = +١.',
+ bid:'يطلع موضوع. بالدور كل واحد يزايد: «أگدر أذكر ٥!» «لا أنا ٨!»... اللي ينسحب يطلع. آخر واحد لازم يذكر العدد اللي زايد عليه بـ٣٠ ثانية والباقين يحسبون. إذا وفّى ياخذ نقاط بعدد المزايدة، وإذا فشل الباقين ياخذون +٢.',
+ q20:'واحد يشوف كلمة سرية ويعرف فئتها الكل. الباقين يسألون أسئلة جوابها «إي» لو «لا» بس، وكل سؤال تضغطون ❓. إذا أحد حزرها قبل ٢٠ سؤال ياخذ +٢، وإذا ما حزرها أحد صاحب السر ياخذ +٣.',
+ stare:'اثنين يباوعون بعيون بعض بدون ضحك، والباقين يحاولون يضحكونهم (بدون لمس) بأزرار الأصوات والحركات. أول واحد يضحك يخسر والثاني +٢. إذا صمدوا ٦٠ ثانية الاثنين +١.',
+ ttruth:'واحد يكتب بالسر حقيقتين وچذبة عن نفسه، والتطبيق يخربط ترتيبها. يقراها بصوت عالي والباقين يسألونه ويدققون بوجهه، وبعدين كل واحد يصوّت بالسر. اللي يكشف الچذبة +١، وصاحب الجمل ياخذ +١ على كل واحد انخدع.',
  mafia:'كل واحد ياخذ دور سري: مافيا 🔪، طبيب 💉، محقق 🕵️، لو مواطن. بالليل تمررون التلفون وكل واحد يسوي دوره بالسر. بالنهار تتناقشون وتصوّتون منو تعدمون. الشعب يفوز إذا انكشفت كل المافيا، والمافيا تفوز إذا صار عددهم يساوي الباقين.',
  letters:'كل واحد ياخذ ورقة وقلم. الحظ يختار حرف، وتكتبون اسم وحيوان ونبات وجماد وبلاد تبدي بيه قبل لا يخلص الوقت. ١٠ نقاط للكلمة اللي محد كتبها، ٥ للمكررة.',
  closest:'يطلع سؤال جوابه رقم. كل واحد يكتب تخمينه بالسر، والأقرب للجواب ياخذ +٢ (وإذا بالضبط +٣).',
@@ -799,6 +837,80 @@ TWISTS.push({id:'nobody',e:'🤷',n:'ماكو أحد برّا السالفة!',d
  {id:'rhyme',e:'🎶',n:'جولة القافية',d:'كل جواب لازم يكون بقافية!',w:.8},
  {id:'moms',e:'👩‍👦',n:'جولة الأمهات',d:'سولفوا كأنكم أمهات عراقيات بعزيمة 😂',w:1},
  {id:'closed',e:'🙈',n:'غمّض عيونك',d:'اللي يجاوب يسد عيونه وهو يحچي',w:.8});
+/* ---- v13 trio data ---- */
+const JUDGE_Q=['اقنع القاضي ليش لازم يعزمك على الغدا 🍽️','دافع عن نفسك: ليش تأخرت ساعتين على الموعد؟ ⏰','بيع للقاضي قلم عادي بأغلى سعر 🖊️','اقنع القاضي إنك أحسن سايق بالشلة 🚗','ليش لازم القاضي ينتخبك رئيس جمهورية؟ 🏛️','اشرح للقاضي ليش أكلت حصته من الدولمة 🫑','اقنع القاضي ياخذك وياه سفرة لتركيا ✈️','دافع: ليش ما رديت على مسجاته من أسبوع؟ 📱','اخترع عذر لأمك ليش رجعت للبيت ٣ الفجر 🌙','اقنع القاضي يسلّفك ١٠٠ ألف 💸','سوّي أحسن مدح للقاضي 🌹','اقنعه إن البطاطا أهم من الذهب 🥔','بيع له سيارتك الخربانة 🚙','ليش لازم انت اللي تختار المطعم الليلة؟ 🍔','اقنعه إن الشاي ألذ من القهوة ☕','دافع عن الپاچة قدام واحد ما يحبها 🐑','اقنع القاضي يتنازل لك عن الريموت 📺','اخترع أغرب عذر ليش ما سويت الواجب 📚','اقنعه إنك تحچي ٥ لغات (وانت ما تحچي) 🌍','بيع له بطانية بعز الصيف 🔥','اقنعه يخليك تنام عنده الليلة 🛏️','ليش لازم يشتريلك تلفون جديد؟ 📲','اقنع القاضي إن الكهرباء الوطنية راح تجي ٢٤ ساعة 💡😂','سوّي إعلان لمطعم وهمي واقنعه ياكل بيه 🍢','اعتذر للقاضي عن شي ما سويته 🙇','اقنعه إن القطط تحچي عربي 🐈','بيع له مكيف بعز الشتا ❄️','اقنعه ليش انت أطيب واحد بالشلة 😇','دافع: ليش نمت بنص العرس 😴','اقنعه إن الجمعة لازم تصير يومين 📅','اقنعه يخليك تختار اسم ابنه الأول 👶','اشرح ليش رحت للجامعة لابس بجامة 🩳','اقنعه ياكل أكلة انت طبختها (وهي محروگة) 🍳','اقنعه إنك شفت جني البارحة 👻','بيع له تذكرة سفر للقمر 🌙','اقنع القاضي إنك مو انت اللي خلّصت النت 📶','خلّي القاضي يضحك بأي طريقة 😂','سوّي خطبة حماسية ليش لازم نطلع كزدرة هسه 🚶','اقنعه إن الكبة لازم تصير الأكلة الوطنية 🧆','دافع: ليش جبت الكيكة وأكلت نصها بالطريق 🎂','اقنعه يبدّل تلفونه ويا تلفونك يوم كامل 🔄','اقنعه إنك تعرف تطبخ أحسن من أمه 👨‍🍳'];
+const FINISH=['أسوأ شي ممكن تگوله بأول موعد هو...','لو أمي فتحت تلفوني راح تشوف...','السر الحقيقي ورا انقطاع الكهرباء هو...','أغرب شي ممكن تلگاه بجيب سايق التكسي...','لو صرت وزير ليوم واحد، أول قرار...','الشي اللي محد يعترف بيه بس الكل يسويه...','لو الحيوانات تحچي، القطة أول شي تگول...','أسوأ هدية عيد ميلاد ممكن تكون...','جدتي دائماً تگول...','أكبر چذبة بالعراق هي...','لو كتبوا على قبري جملة وحدة تكون...','السبب الحقيقي ليش الأستاذ عصبي اليوم...','أسوأ اسم لمطعم هو...','لو عندي قوة خارقة غبية، تكون...','الشي اللي يخليني أطلع من الكروب فوراً...','لو ابن عمك ربح مليار، أول شي يشتري...','أسوأ وقت تعطس بيه هو...','إعلان تلفزيوني جديد: اشترِ الآن...','أغبى سؤال سألته لجوجل كان...','الشي الوحيد اللي ما أشاركه ويا أحد...','لو طلعلي ذيل، راح...','رسالة الصبح اللي تخرّب يومك...','أسوأ شي تسويه بعزيمة الأقارب...','لو صحيت وصرت قطة، أول شي أسويه...','جملة تخلي أمك تطلع النعال فوراً...','لو عندي نسخة ثانية مني، أخليها تسوي...','أغرب وظيفة بالعالم هي...','لو صار الحر ٨٠ درجة، العراقيين راح...','العنوان الرئيسي لجريدة باچر...','أسوأ مكان ينطفي بيه تلفونك...','الكلمة السرية للدخول لبيتنا هي...','لو كتبت كتاب عن حياتي، اسمه...','الشي اللي ما لازم تگوله لمعلم السياقة...','أكثر شي يخوّف بالعالم مو الأشباح، هو...','لو المولدة تحچي، راح تگول...','سبب طلاقهم الحقيقي كان...','لو فتحت مطعم، الأكلة المميزة عندي...','آخر شي تتوقعه يطلع من الثلاجة...'];
+const STORY_START=['جان يا ما جان، واحد طلع من البيت حتى يشتري صمون...','بيوم من الأيام، صحيت ولگيت نفسي بقصر الملك...','بنص الليل دگ الباب، فتحته ولگيت...','بالعرس فجأة انطفت الكهرباء و...','سافرنا لتركيا والطيارة نزلت بالغلط بـ...','لگيت مصباح سحري بسوق الشورجة و...','جدتي گررت تفتح قناة يوتيوب و...','بأول يوم بالشغل الجديد، طلع المدير...','القطة مالتنا هربت وتركت ورقة مكتوب بيها...','بالامتحان الوزاري، الأستاذ وزّع الأسئلة وطلعت...','ركبت كيا للباب الشرجي، والسايق طلع...','بالعيد، خالي جاب هدية غريبة جداً...'];
+const TRIVIA=[
+ ['شنو عاصمة العراق؟','بغداد',['البصرة','الموصل','أربيل'],1],
+ ['كم يوم بالأسبوع؟','٧',['٥','٦','٨'],1],
+ ['كم رجل عند العنكبوت؟','٨',['٦','٤','١٠'],1],
+ ['أي نهر يمر ببغداد؟','دجلة',['الفرات','النيل','الأردن'],1],
+ ['كم شهر بالسنة؟','١٢',['١٠','١١','١٣'],1],
+ ['شنو أكبر كوكب بالمجموعة الشمسية؟','المشتري',['زحل','الأرض','المريخ'],1],
+ ['أي حيوان يسمونه سفينة الصحراء؟','الجمل',['الحصان','الحمار','الفيل'],1],
+ ['كم لاعب لكل فريق داخل ملعب كرة القدم؟','١١',['٩','١٠','١٢'],1],
+ ['شنو عاصمة مصر؟','القاهرة',['الإسكندرية','الجيزة','أسوان'],1],
+ ['كم ساعة باليوم؟','٢٤',['١٢','٢٠','٤٨'],1],
+ ['منو يسوي العسل؟','النحل',['النمل','الفراشة','الذباب'],1],
+ ['كم زاوية عند المثلث؟','٣',['٤','٢','٥'],1],
+ ['شنو أسرع حيوان بري؟','الفهد',['الأسد','الغزال','الحصان'],1],
+ ['الماي يغلي على كم درجة مئوية (بمستوى البحر)؟','١٠٠',['٥٠','٨٠','١٢٠'],1],
+ ['شنو عاصمة السعودية؟','الرياض',['جدة','مكة','الدمام'],1],
+ ['شنو أقرب نجم للأرض؟','الشمس',['القمر','المريخ','سهيل'],1],
+ ['كم ٧ × ٨؟','٥٦',['٥٤','٦٣','٤٨'],1],
+ ['أي لون يطلع من خلط الأزرق والأصفر؟','الأخضر',['البنفسجي','البرتقالي','البني'],1],
+ ['شنو عاصمة تركيا؟','أنقرة',['إسطنبول','إزمير','بورصة'],2],
+ ['كم قارة بالعالم؟','٧',['٥','٦','٨'],2],
+ ['شنو أكبر محيط بالعالم؟','الهادي',['الأطلسي','الهندي','المتجمد الشمالي'],2],
+ ['العنصر اللي رمزه O هو؟','الأكسجين',['الذهب','الحديد','الأوزون'],2],
+ ['كم عظمة بجسم الإنسان البالغ؟','٢٠٦',['١٥٠','٣٠٠','١٠٦'],2],
+ ['أي كوكب يسمونه الكوكب الأحمر؟','المريخ',['الزهرة','عطارد','زحل'],2],
+ ['زقورة أور الأثرية بأي محافظة؟','ذي قار',['بابل','النجف','ميسان'],2],
+ ['ملوية سامراء بأي محافظة؟','صلاح الدين',['الأنبار','ديالى','كركوك'],2],
+ ['شنو عاصمة إقليم كردستان؟','أربيل',['السليمانية','دهوك','كركوك'],2],
+ ['قلب الإنسان بيه كم حجرة؟','٤',['٢','٣','٦'],2],
+ ['شنو أكبر دولة عربية بالمساحة؟','الجزائر',['السعودية','مصر','السودان'],2],
+ ['شنو عملة اليابان؟','الين',['اليوان','الوون','الروبية'],2],
+ ['كم لاعب لكل فريق داخل ملعب كرة السلة؟','٥',['٦','٧','٤'],2],
+ ['أي غاز تمتصه النباتات من الهوا؟','ثاني أكسيد الكربون',['الأكسجين','النيتروجين','الهيليوم'],2],
+ ['شنو أصغر عدد أولي؟','٢',['١','٣','٠'],2],
+ ['مدينة بابل الأثرية قريبة من أي مدينة؟','الحلة',['كربلاء','الكوت','الديوانية'],2],
+ ['شط العرب يتكوّن من التقاء؟','دجلة والفرات',['دجلة والزاب','الفرات والخابور','دجلة وديالى'],2],
+ ['شنو أكبر حيوان بالعالم؟','الحوت الأزرق',['الفيل','القرش الأبيض','الزرافة'],2],
+ ['سنة كم بدت الحرب العالمية الثانية؟','١٩٣٩',['١٩١٤','١٩٤٥','١٩٢٩'],2],
+ ['شنو اللغة الرسمية بالبرازيل؟','البرتغالية',['الإسبانية','الإنجليزية','الفرنسية'],2],
+ ['لغز: شي كلما تاخذ منه يكبر؟','الحفرة',['البالون','العمر','الكيكة'],2],
+ ['لغز: شي إله أسنان وما يعض؟','المشط',['القرش','الكرسي','الصحن'],2],
+ ['لغز: شي ينكسر إذا گلت اسمه؟','الصمت',['الزجاج','الوعد','القلب'],2],
+ ['منو العالم المشهور بقصة التفاحة والجاذبية؟','نيوتن',['أينشتاين','إديسون','غاليليو'],2],
+ ['شنو عاصمة أستراليا؟','كانبرا',['سيدني','ملبورن','بيرث'],3],
+ ['شنو عاصمة كندا؟','أوتاوا',['تورنتو','مونتريال','فانكوفر'],3],
+ ['شنو أطول عظمة بجسم الإنسان؟','عظمة الفخذ',['عظمة الساق','عظمة العضد','عظمة الترقوة'],3],
+ ['شنو أقرب كوكب للشمس؟','عطارد',['الزهرة','المريخ','الأرض'],3],
+ ['مسلة حمورابي الأصلية هسه محفوظة بأي متحف؟','اللوفر',['المتحف العراقي','المتحف البريطاني','متحف برلين'],3],
+ ['منو شاعر قصيدة «أنشودة المطر»؟','بدر شاكر السياب',['نازك الملائكة','الجواهري','المتنبي'],3],
+ ['سنة كم فاز العراق ببطولة كأس آسيا؟','٢٠٠٧',['٢٠٠٤','٢٠١١','١٩٩٦'],3],
+ ['منو الخليفة اللي بنى مدينة بغداد؟','أبو جعفر المنصور',['هارون الرشيد','المأمون','أبو العباس السفاح'],3],
+ ['شنو أعلى جبل بالعالم؟','إيفرست',['كي ٢','كليمنجارو','مون بلان'],3],
+ ['كم سن عند الإنسان البالغ (مع ضروس العقل)؟','٣٢',['٢٨','٣٠','٣٦'],3],
+ ['شنو الرمز الكيميائي للذهب؟','Au',['Ag','Fe','Gd'],3],
+ ['كم دولة عضو بالجامعة العربية؟','٢٢',['٢٠','٢١','٢٥'],3],
+ ['كم ثانية بالساعة؟','٣٦٠٠',['٦٠٠','٣٠٠٠','٦٠٠٠'],3],
+ ['شنو أكثر دولة سكان بالعالم هسه؟','الهند',['الصين','أمريكا','إندونيسيا'],3],
+ ['شنو أصغر دولة بالعالم؟','الفاتيكان',['موناكو','البحرين','مالطا'],3],
+ ['المتنبي انولد بأي مدينة؟','الكوفة',['البصرة','بغداد','حلب'],3],
+ ['أي حيوان عنده ٣ قلوب؟','الأخطبوط',['القرش','الحوت','الضفدع'],3],
+ ['شنو أكبر صحراء حارة بالعالم؟','الصحراء الكبرى',['الربع الخالي','صحراء غوبي','صحراء كالاهاري'],3],
+ ['شنو أسرع شي بالكون؟','الضوء',['الصوت','الصاروخ','الطيارة'],3],
+ ['كم كيلوغرام بالطن؟','١٠٠٠',['١٠٠','٥٠٠','١٠٠٠٠'],3]
+];
+const LADDER=[1,2,3,5,8,12,18,25,35,50];
+const YESNO_Q=['انت اسمك هيچ صح؟','انت عراقي؟','تحب الدولمة؟','هسه انت كاعد؟','گلتها قبل شوية؟','متأكد؟ 🤨','يعني ما گلتها؟','عمرك أكثر من ١٠ سنين؟','انت متوتر؟ 😏','ودّك تفوز؟','هذا تلفونك؟','تريد ماي؟','شايف هذا؟ (أشّر على أي شي)','ما تعبت؟','تحب أمك؟','انت تلعب هسه؟','عندك أخوان؟','البارحة نمت؟','صحيح إنك ما تحب الحلو؟','ليش ساكت؟ تعبت؟','هسه بالليل؟','ما تريد تنسحب؟','عيونك مفتوحة؟','لابس جواريب؟','تسمعني؟','باقي شكد؟ ٣٠ ثانية؟','تحب الشاي؟','اسمك يبدي بحرف الألف؟','انت أذكى واحد هنا؟','جوعان؟','انت أحسن من فلان؟','تعرف تسوق؟','تبي نعيدها؟','هاي آخر سؤال، صح؟','گلت «إي» لو لا؟ 😈'];
+const IMIT=['سايق التكسي لما تگله الأجرة غالية 🚕','أمك لما تلگى صحن مو مغسول 🍽️','معلق كرة قدم بنهائي كأس العالم ⚽','مذيع أخبار يعلن إن العطلة انلغت 📺','جدتك وهي تشوف تلفون لمس أول مرة 👵','بياع خضرة بالسوق يصيّح 🍅','واحد ينتظر النتيجة الوزارية 📜','طفل ما يريد ينام 👶','شرطي مرور يوگف سيارة 👮','يوتيوبر يفتح صندوق هدية 📦','واحد بالجيم يرفع وزن ثقيل 🏋️','عريس بأول يوم 🤵','أستاذ يكتشف الغش بالامتحان 🧑‍🏫','قطة شافت خيارة 🐈🥒','واحد طلع للشمس بالصيف بالبصرة ☀️','بطريق يمشي على الثلج 🐧','حارس مرمى يصد ضربة جزاء 🧤','طبيب يكتب وصفة ما تنقرا 👨‍⚕️','ممثل هندي يرقص بالمطر 💃','روبوت عطلان 🤖','واحد يحچي نكتة ومحد ضحك 😐','شيف يذوق أكله ويتقرف 👨‍🍳','مطرب بحفلة والمايك عطلان 🎤','زومبي جوعان 🧟','مدير يعصب على الموظفين 💼','واحد شاف صرصار بالمطبخ 🪳','أبوك وهو يدوّر الريموت 📺','دجاجة بدت تبيض 🐔','واحد ضايع بالمول 🛍️','مضيفة طيران تشرح إجراءات السلامة ✈️','عارضة أزياء على المنصة 👠','سايق كيا بالكراج يصيّح «باب الشرجي»! 🚐','واحد يحاول يفتح قوطية مخللات 🫙','لاعب يمثّل إنه انضرب بالملعب 🤕','حرامي يمشي على أطراف أصابعه 🦹','واحد يشوف فاتورة المولدة ⚡','أم العريس لما يوصلون الخطّابة 💍','طالب يقدّم بحث ما قراه 📄','قرد بحديقة الزوراء 🐒','واحد مستعجل والسرة طويلة بالفرن 🍞'];
+const BID_EXTRA=['أسماء لاعبين كرة قدم','محافظات عراقية','أشياء تلگاها بالمطبخ','أكلات عراقية','ماركات تلفونات','أغاني عراقية','دول أوروبية','أشياء لونها أصفر','مطربين عرب','مسلسلات','أشياء تنلبس','حيوانات المزرعة','أشياء بالمدرسة','عواصم عربية','حلويات','أشياء تشتغل بالكهرباء','أسماء ولد تبدي بحرف م','أسماء بنات تبدي بحرف ز','أشياء بالحمام','وظائف ومهن','ألعاب طفولة','أشياء مدورة','أسماء سيارات'];
+const DD_FACES=[{k:'truth',e:'🗣️',n:'صراحة'},{k:'dare',e:'🔥',n:'تحدي'},{k:'imit',e:'🎭',n:'قلّد'},{k:'pen',e:'💀',n:'عقاب'},{k:'gift',e:'🎁',n:'مكافأة'},{k:'luck',e:'🎰',n:'الحظ'}];
+
 const AVATARS = ['😎','🤠','🥸','🤡','👻','🐸','🐵','🦁','🐼','🦊','🐯','🐨','🤖','👽','🧔','👩','🧕','👳','🥷','🧙','🦄','🐙','🍉','🌶️','🐧','🦖','👑','🍕'];
 
 /* ============================ UTIL ============================ */
@@ -878,10 +990,10 @@ function closeModal(){const o=$('#ov');if(o)o.remove()}
 /* ============================ ROUTER ============================ */
 let screen='home',R=null,timers=[],raf=0,TMP={};
 const IN_ROUND=['pick','reveal','qintro','questions','qend','vote','voteRes','unmask','guess'];
-const GUARDED=IN_ROUND.concat(['dqPlay','stpPlay','wqPlay','fsPlay','dvVote','chal','race','emoPass','emoShow','misDeal','misPlay','scrWrite','scrGuess','telPlay','hmAns','dice','ligPlay','kursi','rps','wchPlay','iqactPlay','fakeReveal','fakeDraw','waveGuess','aucBid','splitChoose','mindAns','mpRole','mpNight','mpMorning','mpDay','mpVote','mpTally','mpLast','mpElim','bombPlay','tbPlay','lieVote','fastPlay','boomPlay','memPlay','hlPlay','tenPlay','mafRole','mafNight','mafMorning','mafDay','mafVote','mafElim','clsGuess','frIntro','frGuess','drawPlay','letPlay','charPlay']);
+const GUARDED=IN_ROUND.concat(['dqPlay','stpPlay','wqPlay','fsPlay','dvVote','chal','race','emoPass','emoShow','misDeal','misPlay','scrWrite','scrGuess','telPlay','hmAns','dice','ligPlay','kursi','rps','wchPlay','iqactPlay','fakeReveal','fakeDraw','waveGuess','aucBid','splitChoose','mindAns','mpRole','mpNight','mpMorning','mpDay','mpVote','mpTally','mpLast','mpElim','bombPlay','tbPlay','lieVote','fastPlay','boomPlay','memPlay','hlPlay','tenPlay','mafRole','mafNight','mafMorning','mafDay','mafVote','mafElim','clsGuess','frIntro','frGuess','drawPlay','letPlay','charPlay','fnsPlay','fnsVote','styPlay','milPlay','ynPlay','imiPlay','bidPlay','qqPlay','bhlPlay','ttlPlay']);
 let lastRender=0;
 function titleFor(s){if(s==='home')return '';if(s==='chal'&&TMP.chId)return CHAL[TMP.chId].e+' '+CHAL[TMP.chId].n;if(s==='race'&&TMP.rcId)return RACES[TMP.rcId].e+' '+RACES[TMP.rcId].n;if(IN_ROUND.includes(s)||['setup','results','final'].includes(s))return '🤡 برّا السالفة';
- const m={maf:'🔪 المافيا',let:'🔤 اسم حيوان نبات',cls:'🎯 مين الأقرب؟',fr:'💞 شكد تعرف ربعك؟',draw:'✏️ ارسمها!',char:'🎭 مثّلها!',likely:'👉 مين الأكثر؟',td:'🔥 صراحة لو تحدي',wheel:'🎡 دولاب العقاب',bomb:'💣 القنبلة',mp:'🎩 المافيا الكبرى',dict:'📖 قاموس عراقي',dq:'🤡 اختبار الغباء',stp:'🎨 لا تصدّق عيونك',wq:'🙃 جاوب غلط!',fs:'🐟 ذاكرة السمكة',dv:'🗳️ انتخابات الغباء',dumb:'🤪 شهادة الغباء',emo:'😀 حزّر الإيموجي',mis:'🎯 المهمة السرية',scr:'🤫 منو صاحب السر؟',tel:'📞 تلفون خربان',hm:'🙋 كم واحد؟',dice:'🎲 زار الكذب',lig:'🚦 أبو المولدة يگول',kursi:'🪑 لعبة الكراسي',rps:'✊ حجرة ورقة مقص',wch:'🔗 سلسلة الكلمات',iqact:'🎭 مثّل الشخصية',gen:'⚡ أبو المولدة',city:'🗺️ خمّن المدينة',mom:'👩‍👦 عتاب أمك',fake:'🎨 الفنان المزيف',split:'🗡️ تقاسم لو خيانة',wave:'📡 على نفس الموجة',auc:'💰 المزاد السري',mind:'🧠 عقل الشلة',tb:'🗣️ وصّفها',lie:'🤥 مين الكذاب؟',fast:'⚡ أسرع إصبع',boom:'7️⃣ بوم!',wyr:'🤔 لو خيروك',prov:'📜 كمّل المثل',mem:'🛒 سوق الذاكرة',hl:'🃏 أعلى لو أوطى',ten:'⏱️ ١٠ ثواني',five:'🖐️ ٥ ثواني'};
+ const m={jdg:'⚖️ القاضي',fns:'✍️ كمّل الجملة',sty:'📖 قصة الشلة',mil:'💰 مليونير الشلة',yn:'🚫 لا إي ولا لا',dd:'🎲 زار التحديات',imi:'🎭 تحدي التقليد',bid:'📢 أگدر أذكر!',qq:'❓ عشرين سؤال',bhl:'😐 مسابقة البحلقة',ttl:'🤥 حقيقتين وچذبة',maf:'🔪 المافيا',let:'🔤 اسم حيوان نبات',cls:'🎯 مين الأقرب؟',fr:'💞 شكد تعرف ربعك؟',draw:'✏️ ارسمها!',char:'🎭 مثّلها!',likely:'👉 مين الأكثر؟',td:'🔥 صراحة لو تحدي',wheel:'🎡 دولاب العقاب',bomb:'💣 القنبلة',mp:'🎩 المافيا الكبرى',dict:'📖 قاموس عراقي',dq:'🤡 اختبار الغباء',stp:'🎨 لا تصدّق عيونك',wq:'🙃 جاوب غلط!',fs:'🐟 ذاكرة السمكة',dv:'🗳️ انتخابات الغباء',dumb:'🤪 شهادة الغباء',emo:'😀 حزّر الإيموجي',mis:'🎯 المهمة السرية',scr:'🤫 منو صاحب السر؟',tel:'📞 تلفون خربان',hm:'🙋 كم واحد؟',dice:'🎲 زار الكذب',lig:'🚦 أبو المولدة يگول',kursi:'🪑 لعبة الكراسي',rps:'✊ حجرة ورقة مقص',wch:'🔗 سلسلة الكلمات',iqact:'🎭 مثّل الشخصية',gen:'⚡ أبو المولدة',city:'🗺️ خمّن المدينة',mom:'👩‍👦 عتاب أمك',fake:'🎨 الفنان المزيف',split:'🗡️ تقاسم لو خيانة',wave:'📡 على نفس الموجة',auc:'💰 المزاد السري',mind:'🧠 عقل الشلة',tb:'🗣️ وصّفها',lie:'🤥 مين الكذاب؟',fast:'⚡ أسرع إصبع',boom:'7️⃣ بوم!',wyr:'🤔 لو خيروك',prov:'📜 كمّل المثل',mem:'🛒 سوق الذاكرة',hl:'🃏 أعلى لو أوطى',ten:'⏱️ ١٠ ثواني',five:'🖐️ ٥ ثواني'};
  for(const k in m)if(s.startsWith(k))return m[k];return '🎉 شلة الجودة'}
 function T(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t}
 function I(fn,ms){const t=setInterval(fn,ms);timers.push(t);return t}
@@ -2353,6 +2465,212 @@ V.dvRes=()=>{const X=TMP.dv;if(!X.shown)return drumH('🗳️','نحسب الأ�
 M.dvRes=()=>{const X=TMP.dv;if(!X.shown){sfx('drum');T(()=>{X.shown=true;render()},2200)}else T(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),60)};
 A.dvNext=()=>{const X=TMP.dv;X.r++;if(X.r<X.rounds)return dvRound();const sc={};players.forEach(p=>sc[p.id]=X.tot[p.id]||0);dumbFinish('dumbvote',sc,'صوت',true)};
 
+/* ============================ 👥 TRIO GAMES (v13) ============================ */
+const oth3=id=>players.filter(p=>p.id!==id);
+const nm3=id=>{const p=pById(id);return p?esc(p.name):'؟'};
+
+/* ---- ⚖️ JUDGE ---- */
+INIT.judge=()=>{const X=TMP.jdg||(TMP.jdg={});X.j=nextP(X);X.q=pickFresh(X,JUDGE_Q);X.ph=0;X.win=null};
+V.jdgPlay=()=>{const X=TMP.jdg;const j=pById(X.j);if(!j){INIT.judge();return V.jdgPlay()}
+ if(X.ph===0)return `<div class="card center"><div style="font-size:54px">⚖️ ${j.av}</div><h2>القاضي: ${esc(j.name)}</h2><p class="muted">الباقين عدهم دقيقة يقنعون القاضي بأي طريقة، والقاضي يحكم منو الأحسن 👨‍⚖️</p></div><div class="card bigcard"><span>${esc(X.q)}</span></div><button class="btn big primary" data-a="jdgGo">🎬 ابدوا المرافعة</button><button class="btn" data-a="jdgSkip">🔀 قضية ثانية</button>${boardIf('judge')}`;
+ if(X.ph===1)return `<div class="card bigcard" style="min-height:110px;font-size:21px"><span>${esc(X.q)}</span></div>${ringH(60)}<h3 class="center">👨‍⚖️ ${esc(j.name)}، منو أقنعك؟</h3>${gridH(oth3(X.j),'jdgWin',`<button class="btn" data-a="jdgWin" data-v="none">🙄 كلهم فاشلين</button>`)}`;
+ const w=X.win&&pById(X.win);
+ return `<div class="unmask card"><div class="who">${w?w.av:'🙄'}</div><h2>${w?`الحكم لصالح ${esc(w.name)}!`:'القاضي رفض الكل!'}</h2><div class="verdict ${w?'good':'bad'}">${w?rnd(['🔨 حكم نهائي! +٢','👏 محامي درجة أولى +٢','🏛️ القضية محسومة +٢']):rnd(['😤 ولا واحد أقنعه','🤦 محاكمة فاشلة'])}</div></div><h3>🏆 المجموع</h3>${sBoard('judge',w?{[w.id]:2}:null)}<button class="btn big primary" data-a="jdgNext">⚖️ القاضي الجاي</button>`};
+M.jdgPlay=()=>{const X=TMP.jdg;if(X.ph===1)ringTimer(60,()=>toast('⏰ خلص الوقت! القاضي يحكم هسه'))};
+A.jdgGo=()=>{TMP.jdg.ph=1;sfx('drum');go('jdgPlay')};
+A.jdgSkip=()=>{const X=TMP.jdg;X.q=pickFresh(X,JUDGE_Q);render()};
+A.jdgWin=v=>{const X=TMP.jdg;if(X.ph!==1)return;X.win=v==='none'?null:v;if(X.win){sAdd('judge',X.win,2,1);sfx('win');confetti(80,['⚖️','🔨'])}else sfx('fail');X.ph=2;save();go('jdgPlay')};
+A.jdgNext=()=>{INIT.judge();go('jdgPlay')};
+
+/* ---- ✍️ FINISH THE SENTENCE ---- */
+INIT.finish=()=>{const U=TMP.fnsU||(TMP.fnsU={});TMP.fns={st:pickFresh(U,FINISH),order:shuffle(players.map(p=>p.id)),idx:0,ready:false,ans:[],vi:0,vready:false,votes:{},d:{}}};
+V.fnsPlay=()=>{const X=TMP.fns;const p=pById(X.order[X.idx]);const card=`<div class="card bigcard" style="min-height:110px"><span>«${esc(X.st)}»</span></div>`;
+ if(!X.ready)return card+passH(p,`دور ${esc(p.name)} يكمّل الجملة`,'اكتب أضحك نهاية بالسر 🤫 محد يباوع!',`${X.idx+1} / ${X.order.length}`,'fnsReady',`أنا ${esc(p.name)} ✍️`)+(X.idx===0?`<button class="btn" data-a="fnsSkip">🔀 جملة ثانية</button>`+boardIf('finish'):'');
+ return card+`<div class="addrow"><input id="fnsIn" maxlength="90" placeholder="كمّلها بشي يموّت ضحك 😂" autocomplete="off"><button class="btn primary" data-a="fnsSubmit">✅</button></div>`};
+M.fnsPlay=()=>{const i=$('#fnsIn');if(i){i.addEventListener('keydown',e=>{if(e.key==='Enter')A.fnsSubmit()});i.focus()}};
+A.fnsSkip=()=>{TMP.fns.st=pickFresh(TMP.fnsU,FINISH);render()};
+A.fnsReady=()=>{TMP.fns.ready=true;render()};
+A.fnsSubmit=()=>{const X=TMP.fns;const i=$('#fnsIn');const v=(i&&i.value||'').trim();if(v.length<2){toast('اكتب شي يا فنان 😅');return}X.ans.push({id:X.order[X.idx],t:v});sfx('pop');X.idx++;X.ready=false;if(X.idx<X.order.length)return render();X.ans=shuffle(X.ans);go('fnsShow')};
+V.fnsShow=()=>{const X=TMP.fns;return `<h2>📜 الأجوبة (بدون أسماء)</h2><p class="center muted">واحد يقراها بصوت عالي وبتمثيل 🎭</p><div class="card bigcard" style="min-height:80px;font-size:19px"><span>«${esc(X.st)}»</span></div>${X.ans.map((a,i)=>`<div class="card" style="font-size:19px;font-weight:800"><span class="pill">${i+1}</span> ${esc(a.t)}</div>`).join('')}<button class="btn big primary" data-a="go" data-v="fnsVote">🗳️ يلا نصوّت بالسر</button>`};
+V.fnsVote=()=>{const X=TMP.fns;const vid=X.order[X.vi];const p=pById(vid);
+ if(!X.vready)return passH(p,`دور ${esc(p.name)} يصوّت`,'اختار أضحك جواب (مو جوابك طبعاً 😏)',`${X.vi+1} / ${X.order.length}`,'fnsVReady',`أنا ${esc(p.name)} 🗳️`);
+ return `<h3 class="center">${p.av} ${esc(p.name)}: أي جواب أضحك؟ 😂</h3><div class="opt">${X.ans.map((a,i)=>a.id===vid?'':`<button class="gbtn" data-a="fnsCast" data-v="${i}">${esc(a.t)}</button>`).join('')}</div>`};
+A.fnsVReady=()=>{TMP.fns.vready=true;render()};
+A.fnsCast=v=>{const X=TMP.fns;const a=X.ans[+v];if(!a||!X.vready)return;const me=X.order[X.vi];if(a.id===me)return;X.votes[me]=a.id;sfx('pop');X.vi++;X.vready=false;if(X.vi<X.order.length)return render();const d={};Object.values(X.votes).forEach(id=>{d[id]=(d[id]||0)+1});Object.keys(d).forEach(id=>sAdd('finish',id,d[id],d[id]));X.d=d;save();go('fnsRes')};
+V.fnsRes=()=>{const X=TMP.fns;const top=Math.max(0,...Object.values(X.d));const rows=X.ans.slice().sort((a,b)=>(X.d[b.id]||0)-(X.d[a.id]||0));
+ return `<h2>🎉 منو كتب شنو؟</h2><div class="card bigcard" style="min-height:70px;font-size:18px"><span>«${esc(X.st)}»</span></div>${rows.map(a=>{const p=pById(a.id);const n=X.d[a.id]||0;return `<div class="card ${n&&n===top?'topvote':''}"><div style="font-weight:800;font-size:18px">${esc(a.t)}</div><div class="muted" style="margin-top:6px">${p?p.av+' '+esc(p.name):''} • ${n?'🗳️ '+n+(n===top?' 👑':''):'محد صوّتله 🥲'}</div></div>`}).join('')}<h3>🏆 المجموع</h3>${sBoard('finish',X.d)}<button class="btn big primary" data-a="fnsAgain">✍️ جملة جديدة</button>`};
+M.fnsRes=()=>{sfx('win');confetti(80,['✍️','😂'])};
+A.fnsAgain=()=>{INIT.finish();go('fnsPlay')};
+
+/* ---- 📖 STORY CHAIN ---- */
+function styWord(){const c=rnd(CATS);return rnd(c.words)}
+INIT.story=()=>{const n=players.length;TMP.sty={lines:[{t:rnd(STORY_START),by:null}],order:shuffle(players.map(p=>p.id)),turn:0,total:n*(n<=3?3:n<=5?2:1),ready:false,word:styWord(),swapped:false,pick:null}};
+V.styPlay=()=>{const X=TMP.sty;const id=X.order[X.turn%X.order.length];const p=pById(id);const last=X.lines[X.lines.length-1];
+ if(!X.ready)return passH(p,`دور ${esc(p.name)} يكمّل القصة`,'بس انت تشوف آخر سطر 👀 والباقين لا يباوعون',`سطر ${X.turn+1} من ${X.total}`,'styReady',`أنا ${esc(p.name)} 📖`)+(X.turn===0?boardIf('story'):'');
+ return `<p class="center muted">آخر سطر بالقصة:</p><div class="card bigcard" style="min-height:90px;font-size:20px"><span>«${esc(last.t)}»</span></div><div class="secret"><small>لازم تستخدم هالكلمة بسطرك 😈</small><div class="word" style="font-size:32px">${esc(X.word)}</div></div><div class="addrow"><input id="styIn" maxlength="140" placeholder="كمّل القصة بسطر..." autocomplete="off"><button class="btn primary" data-a="stySubmit">✅</button></div><button class="btn" data-a="styWordNew" ${X.swapped?'disabled':''}>🔀 بدّل الكلمة (مرة وحدة)</button>`};
+M.styPlay=()=>{const i=$('#styIn');if(i){i.addEventListener('keydown',e=>{if(e.key==='Enter')A.stySubmit()});i.focus()}};
+A.styReady=()=>{TMP.sty.ready=true;render()};
+A.styWordNew=()=>{const X=TMP.sty;if(X.swapped)return;X.swapped=true;X.word=styWord();sfx('boing');render()};
+A.stySubmit=()=>{const X=TMP.sty;const i=$('#styIn');const v=(i&&i.value||'').trim();if(v.length<4){toast('اكتب سطر يستاهل 😅');return}
+ if(!norm(v).includes(norm(X.word))){sfx('honk');toast(`لازم تذكر «${X.word}» بسطرك! 😈`);return}
+ X.lines.push({t:v,by:X.order[X.turn%X.order.length]});sfx('pop');X.turn++;X.ready=false;X.swapped=false;X.word=styWord();if(X.turn<X.total)return render();go('styShow')};
+V.styShow=()=>{const X=TMP.sty;
+ return `<h2>📖 قصة الشلة الكاملة</h2><p class="center muted">واحد يقراها بصوت درامي 🎙️</p><div class="card" style="font-size:18px;line-height:1.9">${X.lines.map(l=>{const p=l.by&&pById(l.by);return `<p style="margin:0 0 8px">${p?`<b>${p.av}</b> `:'📜 '}${esc(l.t)}</p>`}).join('')}</div>${X.pick===null?`<h3 class="center">😂 اختاروا أضحك سطر</h3><div class="opt">${X.lines.map((l,i)=>l.by?`<button class="gbtn" data-a="styPick" data-v="${i}">${esc(l.t)}</button>`:'').join('')}</div>`:`<div class="verdict center good">👑 أضحك سطر لـ ${nm3(X.lines[X.pick].by)} +٢</div><h3>🏆 المجموع</h3>${sBoard('story',{[X.lines[X.pick].by]:2})}<button class="btn big primary" data-a="styAgain">📖 قصة جديدة</button>`}`};
+A.styPick=v=>{const X=TMP.sty;if(X.pick!==null)return;const l=X.lines[+v];if(!l||!l.by)return;X.pick=+v;sAdd('story',l.by,2,1);sfx('win');confetti(80,['📖','😂']);save();rerender()};
+A.styAgain=()=>{INIT.story();go('styPlay')};
+
+/* ---- 💰 MILLIONAIRE ---- */
+function milQ(X){const d=X.lvl<3?1:X.lvl<7?2:3;X.u=X.u||[];const all=TRIVIA.map((q,i)=>i).filter(i=>TRIVIA[i][3]===d);let pool=all.filter(i=>!X.u.includes(i));if(!pool.length){X.u=X.u.filter(i=>TRIVIA[i][3]!==d);pool=all}const i=rnd(pool);X.u.push(i);const q=TRIVIA[i];X.q={q:q[0],a:q[1],o:shuffle([q[1],...q[2]])};X.hide=[];X.ans=null;X.asked=false;X.tOn=false;X.left=30}
+INIT.mill=()=>{const X=TMP.mil||(TMP.mil={});X.p=nextP(X);X.ready=false;X.lvl=0;X.ll={fifty:1,ask:1,swap:1};X.end=null;milQ(X)};
+const milWon=X=>X.lvl>0?LADDER[X.lvl-1]:0;
+const milSafe=X=>X.lvl>=5?LADDER[4]:0;
+function milTimer(X){I(()=>{if(X.ans!==null||screen!=='milPlay')return;X.left--;const rt=$('#rt'),rc=$('#rc'),ring=$('#ring');if(rt){rt.textContent=Math.max(0,X.left);rc.style.strokeDashoffset=326.7*(1-X.left/30);if(X.left<=5){ring.classList.add('warn');rc.style.stroke='#ff5d5d';if(X.left>0)sfx('tick')}}if(X.left<=0){X.ans='⏰';sfx('buzz');vib([200,100,200]);go('milPlay')}},1000)}
+V.milPlay=()=>{const X=TMP.mil;const p=pById(X.p);if(!p){INIT.mill();return V.milPlay()}
+ if(!X.ready)return passH(p,`${esc(p.name)} على كرسي المليونير 💺`,'١٠ أسئلة، كل وحدة أصعب. عندك ٣ وسائل مساعدة وتگدر تنسحب وتاخذ نقاطك 💰. بعد السؤال الخامس الـ٨ نقاط مضمونة.','','milReady',`أنا ${esc(p.name)}، يلا 💰`)+boardIf('mill','💰 نقاط المليونير');
+ if(X.end!==null)return `<div class="unmask card"><div class="who">${p.av}</div><h2>${esc(p.name)} طلع بـ ${X.end} نقطة</h2><div class="verdict ${X.end>=18?'good':X.end?'':'bad'}">${X.end===50?'🤑 مليونير الشلة!!! 🏆':X.end>=18?'🔥 أداء أسطوري':X.end>=8?'👍 مو بطّال':X.end?'🙂 خطوة خطوة':'🥲 طلع إيده فاضية'}</div></div><h3>💰 نقاط المليونير</h3>${sBoard('mill',X.end?{[p.id]:X.end}:null)}<button class="btn big primary" data-a="milNext">💺 اللاعب الجاي</button>`;
+ const Q=X.q;const done=X.ans!==null;const ok=X.ans===Q.a;
+ const lad=`<div class="ladder">${LADDER.map((v,i)=>`<span class="${i===X.lvl?'cur':i<X.lvl?'ok':''} ${i===4?'safe':''}">${v}</span>`).join('')}</div>`;
+ return `${lad}<div class="row" style="align-items:center"><span class="pill" style="flex:none">${p.av} ${esc(p.name)}</span><span class="pill" style="flex:none">سؤال ${X.lvl+1} ← ${LADDER[X.lvl]} نقطة</span></div>
+ <div class="card bigcard" style="min-height:110px;font-size:21px"><span>${esc(Q.q)}</span></div>${done?'':ringH(X.left)}
+ <div class="vgrid">${Q.o.map(o=>{const h=X.hide.includes(o);let c='';if(done){if(o===Q.a)c='right';else if(o===X.ans)c='wrong'}return `<button class="gbtn ${c}" data-a="milAns" data-v="${esc(o)}" ${done||h?'disabled':''} ${h?'style="opacity:.15"':''}>${h?'—':esc(o)}</button>`}).join('')}</div>
+ ${done?`<div class="verdict center ${ok?'good':'bad'}">${ok?(X.lvl===9?'🤑 جاوبت الكل!':rnd(['✅ صح! كمّل','💰 عفية','🔥 ماشي صح'])):(X.ans==='⏰'?'⏰ خلص الوقت':'❌ غلط!')+`<div style="font-size:18px">الجواب: ${esc(Q.a)}</div>`}</div><button class="btn big primary" data-a="milCont">${ok&&X.lvl<9?'السؤال الجاي ⬅️':'📜 النتيجة'}</button>`:
+ `${X.asked?`<p class="center pill">👥 خلّي كل واحد بالشلة يگول رأيه... بس القرار إلك!</p>`:''}<div class="row"><button class="btn" data-a="milLL" data-v="fifty" ${X.ll.fifty?'':'disabled'}>✂️ ٥٠:٥٠</button><button class="btn" data-a="milLL" data-v="ask" ${X.ll.ask?'':'disabled'}>👥 الشلة</button><button class="btn" data-a="milLL" data-v="swap" ${X.ll.swap?'':'disabled'}>🔀 بدّل</button></div>${X.lvl>0?`<button class="btn red" data-a="milQuit">🏃 انسحب وخذ ${milWon(X)}</button>`:''}`}`};
+M.milPlay=()=>{const X=TMP.mil;if(!X.ready||X.end!==null||X.ans!==null)return;const rc=$('#rc');if(rc)rc.style.strokeDashoffset=326.7*(1-X.left/30);if(!X.tOn){X.tOn=true;milTimer(X)}};
+A.milReady=()=>{TMP.mil.ready=true;sfx('drum');go('milPlay')};
+A.milAns=v=>{const X=TMP.mil;if(X.ans!==null||X.end!==null)return;X.ans=v;if(v===X.q.a){sfx('win');if(X.lvl>=4)confetti(40,['💰'])}else{sfx('fail');vib(150)}go('milPlay')};
+function milEnd(X,v){X.end=v;if(v)sAdd('mill',X.p,v,Math.ceil(v/10));save();if(v>=18){sfx('win');confetti(140,['💰','🤑','🏆'])}else if(!v)sfx('fail');go('milPlay')}
+A.milCont=()=>{const X=TMP.mil;if(X.ans===null)return;if(X.ans===X.q.a){X.lvl++;if(X.lvl>=10)return milEnd(X,LADDER[9]);milQ(X);return go('milPlay')}milEnd(X,milSafe(X))};
+A.milQuit=()=>{const X=TMP.mil;if(X.ans!==null||X.end!==null)return;milEnd(X,milWon(X))};
+A.milLL=v=>{const X=TMP.mil;if(!X.ll[v]||X.ans!==null)return;X.ll[v]=0;sfx('boing');
+ if(v==='fifty'){X.hide=shuffle(X.q.o.filter(o=>o!==X.q.a)).slice(0,2);render()}
+ else if(v==='ask'){X.asked=true;render()}
+ else{milQ(X);go('milPlay')}};
+A.milNext=()=>{INIT.mill();go('milPlay')};
+
+/* ---- 🚫 NO YES NO NO ---- */
+INIT.yesno=()=>{const X=TMP.yn||(TMP.yn={});X.p=nextP(X);X.ph=0;X.t=0;X.hint=pickFresh(X,YESNO_Q);X.res=null};
+V.ynPlay=()=>{const X=TMP.yn;const p=pById(X.p);if(!p){INIT.yesno();return V.ynPlay()}
+ if(X.ph===0)return `<div class="card center"><div style="font-size:56px">🔥 ${p.av}</div><h2>${esc(p.name)} على الكرسي الساخن</h2><p class="muted">الباقين يمطرونه أسئلة سريعة ٦٠ ثانية. ممنوع يگول <b>«إي»</b> أو <b>«لا»</b> (ولا «آه» و«أكيد» و«كلا» 😏). إذا گالها ← 💥</p></div><button class="btn big primary" data-a="ynGo">🎬 ابدوا الاستجواب</button>${boardIf('yesno')}`;
+ if(X.ph===1)return `<div class="center"><div class="ynclock" id="ynT">${X.t}</div><p class="muted">ثانية من أصل ٦٠</p></div><div class="card center"><small class="muted">💡 سؤال فخ اسألوه:</small><h3 id="ynH" style="margin:6px 0">${esc(X.hint)}</h3><button class="btn" data-a="ynHint">🔀 فخ ثاني</button></div><button class="btn big red" data-a="ynBoom">💥 گالها!</button>`;
+ const ok=X.res==='win';const pts=ok?3:Math.floor(X.t/20);
+ return `<div class="unmask card"><div class="who">${ok?'🛡️':'💥'}</div><h2>${ok?`${esc(p.name)} صمد ٦٠ ثانية!`:`${esc(p.name)} انفجر بعد ${X.t} ثانية`}</h2><div class="verdict ${ok?'good':'bad'}">${ok?'🧊 أعصاب حديد! +٣':pts?`😅 خذ +${pts} على الصمود`:rnd(['🤡 گالها بسرعة!','😂 ما صمد ولا شوية'])}</div></div><h3>🏆 المجموع</h3>${sBoard('yesno',pts?{[p.id]:pts}:null)}<button class="btn big primary" data-a="ynNext">🔥 اللاعب الجاي</button>`};
+M.ynPlay=()=>{const X=TMP.yn;if(X.ph!==1)return;I(()=>{if(X.ph!==1)return;X.t++;const el=$('#ynT');if(el)el.textContent=X.t;if(X.t>=50&&X.t<60)sfx('tick');if(X.t>=60){X.res='win';ynEnd(X)}},1000)};
+function ynEnd(X){X.ph=2;const pts=X.res==='win'?3:Math.floor(X.t/20);if(pts)sAdd('yesno',X.p,pts,X.res==='win'?1:0);if(X.res==='win'){sfx('win');confetti(90,['🛡️','🧊'])}else{sfx('buzz');vib([200,100,200])}save();go('ynPlay')}
+A.ynGo=()=>{const X=TMP.yn;X.ph=1;X.t=0;sfx('drum');go('ynPlay')};
+A.ynHint=()=>{const X=TMP.yn;X.hint=pickFresh(X,YESNO_Q);const h=$('#ynH');if(h)h.textContent=X.hint};
+A.ynBoom=()=>{const X=TMP.yn;if(X.ph!==1)return;X.res='lose';ynEnd(X)};
+A.ynNext=()=>{INIT.yesno();go('ynPlay')};
+
+/* ---- 🎲 DARE DICE ---- */
+INIT.ddice=()=>{const X=TMP.dd||(TMP.dd={chick:{}});X.p=nextP(X);X.ph=0;X.f=null;X.txt='';X.msg=''};
+const ddBoard=()=>{const X=TMP.dd;const ch=players.filter(p=>X.chick[p.id]);return boardIf('ddice')+(ch.length?`<div class="card center">🐔 قائمة الدجاج: ${ch.map(p=>`${p.av} ${esc(p.name)} ×${X.chick[p.id]}`).join(' • ')}</div>`:'')};
+V.ddPlay=()=>{const X=TMP.dd;const p=pById(X.p);if(!p){INIT.ddice();return V.ddPlay()}
+ if(X.ph===0)return turnH(p,'ارمي الزار وشوف شنو ينتظرك 🎲')+`<div class="ddfaces">${DD_FACES.map(f=>`<span>${f.e}<small>${f.n}</small></span>`).join('')}</div><button class="btn big primary" data-a="ddRoll">🎲 ارمي الزار</button>${ddBoard()}`;
+ if(X.ph===1)return drumH('🎲','الزار يدور...');
+ const f=X.f;const head=`<div class="ddface">${f.e}</div><h2 class="center">${f.n}!</h2>`;
+ if(f.k==='gift'||f.k==='luck')return head+`<div class="card bigcard" style="min-height:120px"><span>${X.msg}</span></div><button class="btn big primary" data-a="ddNext">🎲 اللاعب الجاي</button>${ddBoard()}`;
+ return head+`<p class="center muted">${p.av} ${esc(p.name)}:</p><div class="card bigcard" style="min-height:130px"><span>${esc(X.txt)}</span></div><button class="btn big green" data-a="ddDone">✅ سواها (+١)</button><button class="btn red" data-a="ddChicken">🐔 هرب! (دجاجة)</button>`};
+M.ddPlay=()=>{const X=TMP.dd;if(X.ph===1){sfx('drum');T(()=>{X.ph=2;if(X.f.k==='gift'||X.f.k==='luck'){sfx('win');confetti(50,[X.f.e])}else sfx('boing');go('ddPlay')},1500)}};
+A.ddRoll=()=>{const X=TMP.dd;if(X.ph!==0)return;const f=rnd(DD_FACES);X.f=f;X.ph=1;
+ if(f.k==='truth')X.txt=rnd(TRUTHS);else if(f.k==='dare')X.txt=rnd(DARES);else if(f.k==='imit')X.txt='قلّد: '+rnd(IMIT);else if(f.k==='pen'){const q=rnd(PENALTIES);X.txt=q.e+' '+q.t}
+ else if(f.k==='gift'){sAdd('ddice',X.p,2,1);X.msg='🎁 الزار راضي عليك! +٢ ببلاش'}
+ else{const r=Math.random();const sc=SESS.ddice||{};const vic=shuffle(oth3(X.p)).find(o=>(sc[o.id]||0)>0);
+  if(r<.4){sAdd('ddice',X.p,3,1);X.msg='🎰 جاكبوت!!! +٣ 🤑'}
+  else if(r<.75&&vic){sAdd('ddice',vic.id,-1);sAdd('ddice',X.p,1);X.msg=`🦹 سرقت نقطة من ${esc(vic.name)}! 😈`}
+  else if(r<.75){sAdd('ddice',X.p,1);X.msg='🍀 حظ بسيط: +١'}
+  else X.msg='🐦‍⬛ نحس! ولا شي... جرّب حظك الجاية'}
+ save();go('ddPlay')};
+A.ddDone=()=>{const X=TMP.dd;if(X.ph!==2)return;sAdd('ddice',X.p,1,1);save();sfx('win');A.ddNext()};
+A.ddChicken=()=>{const X=TMP.dd;if(X.ph!==2)return;X.chick[X.p]=(X.chick[X.p]||0)+1;sfx('honk');toast('🐔 بوك بوك! انكتبت دجاجة');A.ddNext()};
+A.ddNext=()=>{INIT.ddice();go('ddPlay')};
+
+/* ---- 🎭 IMITATION ---- */
+INIT.imit=()=>{const U=TMP.imiU||(TMP.imiU={});TMP.imi={pr:pickFresh(U,IMIT),order:shuffle(players.map(p=>p.id)),idx:0,run:false,ph:'perf',vi:0,vready:false,votes:{},d:{}}};
+V.imiPlay=()=>{const X=TMP.imi;
+ if(X.ph==='perf'){const p=pById(X.order[X.idx]);return `<div class="card bigcard" style="min-height:100px"><small class="muted">الكل يقلّد نفس الشي:</small><span>🎭 ${esc(X.pr)}</span></div>`+turnH(p,`${X.idx+1} من ${X.order.length}`)+(X.run?ringH(20)+`<button class="btn big primary" data-a="imiDone">✅ خلصت</button>`:`<button class="btn big primary" data-a="imiStart">🎬 ابدأ (٢٠ ثانية)</button>${X.idx===0?`<button class="btn" data-a="imiSkip">🔀 شي ثاني</button>`+boardIf('imit'):''}`)}
+ const vid=X.order[X.vi];const p=pById(vid);
+ if(!X.vready)return passH(p,`دور ${esc(p.name)} يصوّت بالسر`,'منو أحسن واحد قلّد؟ (مو نفسك 😏)',`${X.vi+1} / ${X.order.length}`,'imiVReady',`أنا ${esc(p.name)} 🗳️`);
+ return `<h3 class="center">${p.av} منو أحسن تقليد؟ 🎭</h3>`+gridH(oth3(vid),'imiCast')};
+M.imiPlay=()=>{const X=TMP.imi;if(X.ph==='perf'&&X.run)ringTimer(20,()=>{})};
+A.imiSkip=()=>{TMP.imi.pr=pickFresh(TMP.imiU,IMIT);render()};
+A.imiStart=()=>{TMP.imi.run=true;sfx('drum');go('imiPlay')};
+A.imiDone=()=>{const X=TMP.imi;if(X.ph!=='perf')return;X.run=false;X.idx++;sfx('pop');if(X.idx>=X.order.length){X.ph='vote';X.order=shuffle(X.order)}go('imiPlay')};
+A.imiVReady=()=>{TMP.imi.vready=true;render()};
+A.imiCast=v=>{const X=TMP.imi;if(X.ph!=='vote'||!X.vready)return;const me=X.order[X.vi];if(v===me)return;X.votes[me]=v;X.vi++;X.vready=false;sfx('pop');if(X.vi<X.order.length)return render();const d={};Object.values(X.votes).forEach(id=>d[id]=(d[id]||0)+1);Object.keys(d).forEach(id=>sAdd('imit',id,d[id],d[id]));X.d=d;save();go('imiRes')};
+V.imiRes=()=>{const X=TMP.imi;const top=Math.max(0,...Object.values(X.d));const ws=Object.keys(X.d).filter(id=>X.d[id]===top).map(pById).filter(Boolean);
+ return `<div class="card bigcard" style="min-height:80px"><span>🎭 ${esc(X.pr)}</span></div><div class="unmask card"><div class="who">${ws.map(p=>p.av).join(' ')}</div><h2>${ws.length>1?'تعادل! ':'أحسن ممثل: '}${ws.map(p=>esc(p.name)).join(' و ')}</h2><div class="verdict good">🏆 أوسكار الشلة</div></div><h3>🏆 المجموع</h3>${sBoard('imit',X.d)}<button class="btn big primary" data-a="imiAgain">🎭 تقليد جديد</button>`};
+M.imiRes=()=>{sfx('win');confetti(90,['🎭','🏆'])};
+A.imiAgain=()=>{INIT.imit();go('imiPlay')};
+
+/* ---- 📢 BID ---- */
+INIT.bid=()=>{const X=TMP.bid||(TMP.bid={});if(Math.random()<.55){const c=rnd(CATS);X.topic=c.emoji+' '+c.name}else X.topic='📋 '+pickFresh(X,BID_EXTRA);X.act=shuffle(players.map(p=>p.id));X.cur=0;X.bid=0;X.hold=null;X.ph='bid';X.cnt=0;X.ok=null;X.d={}};
+V.bidPlay=()=>{const X=TMP.bid;
+ const top=`<div class="card bigcard" style="min-height:90px"><small class="muted">الموضوع:</small><span>${esc(X.topic)}</span></div>`;
+ if(X.ph==='bid'){const p=pById(X.act[X.cur]);if(!p){INIT.bid();return V.bidPlay()}const h=X.hold&&pById(X.hold);
+  return top+`<div class="center"><span class="pill">💰 أعلى مزايدة: ${X.bid&&h?`${X.bid} من ${esc(h.name)}`:'ماكو بعد'}</span></div>`+turnH(p,'كم شي تگدر تذكر من هالموضوع بـ٣٠ ثانية؟')+`<div class="row"><button class="btn primary" data-a="bidUp" data-v="1">⬆️ ${X.bid+1}</button><button class="btn primary" data-a="bidUp" data-v="3">⏫ ${X.bid+3}</button></div>${X.hold?`<button class="btn red" data-a="bidFold">🏳️ انسحب (خلّه يورينا)</button>`:`<button class="btn" data-a="bidNew">🔀 موضوع ثاني</button>`}<p class="center muted">بالمزاد: ${X.act.map(id=>{const q=pById(id);return q?q.av:''}).join(' ')}</p>${X.bid===0?boardIf('bid'):''}`}
+ const h=pById(X.hold);if(!h){INIT.bid();return V.bidPlay()}
+ if(X.ph==='go')return top+`<h2 class="center">${h.av} ${esc(h.name)} لازم يذكر ${X.bid}!</h2>${ringH(30)}<div class="center"><div class="ynclock" id="bidC">${X.cnt}</div><p class="muted">من ${X.bid} — الباقين يحسبون 👇</p></div><button class="btn big primary" data-a="bidPlus">✅ واحد صح</button><button class="btn" data-a="bidDone">🏁 وگف</button>`;
+ return top+`<div class="unmask card"><div class="who">${h.av}</div><h2>${esc(h.name)} ذكر ${X.cnt} من ${X.bid}</h2><div class="verdict ${X.ok?'good':'bad'}">${X.ok?`🎯 وفّى بوعده! +${X.bid}`:'🤥 فشّار! الباقين ياخذون +٢'}</div></div><h3>🏆 المجموع</h3>${sBoard('bid',X.d)}<button class="btn big primary" data-a="bidAgain">📢 مزاد جديد</button>`};
+M.bidPlay=()=>{const X=TMP.bid;if(X.ph==='go')ringTimer(30,()=>{if(screen==='bidPlay'&&TMP.bid.ph==='go')bidEnd()})};
+function bidCheck(){const X=TMP.bid;if(X.act.length===1&&X.hold){X.ph='go';X.cnt=0;sfx('drum');return go('bidPlay')}if(X.act[X.cur]===X.hold)X.cur=(X.cur+1)%X.act.length;render()}
+A.bidUp=v=>{const X=TMP.bid;if(X.ph!=='bid')return;X.bid+=+v;X.hold=X.act[X.cur];sfx('pop');X.cur=(X.cur+1)%X.act.length;if(X.bid>=30){X.bid=30;toast('وصلنا الحد الأعلى ٣٠! 🤯');X.act=[X.hold];X.cur=0}bidCheck()};
+A.bidFold=()=>{const X=TMP.bid;if(X.ph!=='bid'||!X.hold||X.act[X.cur]===X.hold)return;X.act.splice(X.cur,1);if(X.cur>=X.act.length)X.cur=0;sfx('honk');bidCheck()};
+A.bidNew=()=>{INIT.bid();render()};
+A.bidPlus=()=>{const X=TMP.bid;if(X.ph!=='go')return;X.cnt++;sfx('pop');const c=$('#bidC');if(c)c.textContent=X.cnt;if(X.cnt>=X.bid)bidEnd()};
+A.bidDone=()=>{if(TMP.bid.ph==='go')bidEnd()};
+function bidEnd(){const X=TMP.bid;X.ph='res';X.ok=X.cnt>=X.bid;X.d={};if(X.ok){sAdd('bid',X.hold,X.bid,Math.ceil(X.bid/3));X.d[X.hold]=X.bid;sfx('win');confetti(90,['📢','🎯'])}else{players.forEach(p=>{if(p.id!==X.hold){sAdd('bid',p.id,2,1);X.d[p.id]=2}});sfx('fail')}save();go('bidPlay')}
+A.bidAgain=()=>{INIT.bid();go('bidPlay')};
+
+/* ---- ❓ 20 QUESTIONS ---- */
+INIT.q20=()=>{const X=TMP.qq||(TMP.qq={});X.p=nextP(X);const c=rnd(CATS);X.cat=c.emoji+' '+c.name;X.w=rnd(c.words);X.seen=false;X.n=0;X.ph='play';X.win=null;X.d={}};
+V.qqPlay=()=>{const X=TMP.qq;const p=pById(X.p);if(!p){INIT.q20();return V.qqPlay()}
+ if(X.seen===false)return passH(p,`${esc(p.name)} ماسك السر 🤫`,'الحظ يختارله شي، والباقين عدهم ٢٠ سؤال (جوابها إي لو لا بس) حتى يحزرونه','','qqPeek',`أنا ${esc(p.name)}، وريني 👀`)+boardIf('q20');
+ if(X.seen==='peek')return `<div class="secret"><small>${esc(X.cat)}</small><div class="word">${esc(X.w)}</div><small>احفظها وجاوب بصراحة بـ«إي» لو «لا» بس 🤐</small></div><button class="btn big primary" data-a="qqHide">🙈 حفظتها، خفيها</button>`;
+ if(X.ph==='play')return `<div class="center"><span class="pill">💡 الفئة: ${esc(X.cat)}</span></div><div class="center"><div class="ynclock" id="qqN">${X.n}</div><p class="muted">سؤال من ٢٠ (باقي <b id="qqL">${20-X.n}</b>)</p></div><button class="btn big primary" data-a="qqAsk">❓ سألوا سؤال</button><button class="btn pink" data-a="qqGot">🎯 أحد حزرها!</button><button class="btn" data-a="qqPeek">👀 ${esc(p.name)} يباوع مرة ثانية</button>`;
+ if(X.ph==='who')return `<h3 class="center">منو حزرها؟ 🎯</h3>`+gridH(oth3(X.p),'qqWin',`<button class="btn" data-a="qqBack">↩️ رجوع</button>`);
+ const w=X.win&&pById(X.win);
+ return `<div class="secret"><small>${esc(X.cat)}</small><div class="word">${esc(X.w)}</div></div><div class="unmask card"><div class="who">${w?w.av:p.av}</div><h2>${w?`${esc(w.name)} حزرها بعد ${X.n} سؤال!`:`محد حزرها! ${esc(p.name)} غلبكم`}</h2><div class="verdict ${w?'good':'bad'}">${w?'🧠 عبقري +٢':'🤫 السر محفوظ +٣'}</div></div><h3>🏆 المجموع</h3>${sBoard('q20',X.d)}<button class="btn big primary" data-a="qqNext">❓ لغز جديد</button>`};
+A.qqPeek=()=>{TMP.qq.seen='peek';render()};
+A.qqHide=()=>{TMP.qq.seen=true;render()};
+A.qqAsk=()=>{const X=TMP.qq;if(X.ph!=='play'||X.seen!==true)return;X.n++;sfx('tick');const a=$('#qqN'),b=$('#qqL');if(a)a.textContent=X.n;if(b)b.textContent=20-X.n;if(X.n>=15&&X.n<20)vib(60);if(X.n>=20){X.ph='res';X.d={[X.p]:3};sAdd('q20',X.p,3,1);sfx('fail');save();render()}};
+A.qqGot=()=>{TMP.qq.ph='who';render()};
+A.qqBack=()=>{TMP.qq.ph='play';render()};
+A.qqWin=v=>{const X=TMP.qq;if(X.ph!=='who')return;X.win=v;X.ph='res';X.d={[v]:2};sAdd('q20',v,2,1);sfx('win');confetti(80,['❓','🧠']);save();render()};
+A.qqNext=()=>{INIT.q20();render()};
+
+/* ---- 😐 STARING CONTEST ---- */
+INIT.stare=()=>{const X=TMP.bhl||(TMP.bhl={});X.a=nextP(X);const o=oth3(X.a);X.b=o.length?rnd(o).id:null;X.ph=0;X.t=0;X.loser=null;X.d={}};
+V.bhlPlay=()=>{const X=TMP.bhl;const a=pById(X.a),b=pById(X.b);if(!a||!b){INIT.stare();return V.bhlPlay()}
+ const rest=players.filter(p=>p.id!==X.a&&p.id!==X.b);
+ const duel=`<div class="card stduel"><div>${a.av}<b>${esc(a.name)}</b></div><span>👀⚡👀</span><div>${b.av}<b>${esc(b.name)}</b></div></div>`;
+ if(X.ph===0)return `<h2>😐 مسابقة البحلقة</h2>${duel}<div class="card"><p>🔹 الاثنين يباوعون بعيون بعض بدون ضحك ولا ابتسامة.</p><p>🔹 ${rest.map(p=>esc(p.name)).join(' و ')||'الباقين'}: مهمتكم تضحكونهم بأي طريقة (بدون لمس) 😜 واستخدموا أزرار الأصوات!</p><p>🔹 أول واحد يضحك يخسر والثاني +٢. إذا صمدوا ٦٠ ثانية الاثنين +١.</p></div><button class="btn big primary" data-a="bhlGo">👀 ابدوا البحلقة</button><button class="btn" data-a="bhlShuffle">🔀 ثنائي ثاني</button>${boardIf('stare')}`;
+ if(X.ph===1)return `${duel}<div class="center"><div class="ynclock" id="bhlT">${X.t}</div><p class="muted">ثانية</p></div><p class="center muted">🎺 أسلحة الإضحاك:</p><div class="react">${REACTS.map((r,i)=>`<button data-a="react" data-v="${i}">${r[0]}</button>`).join('')}</div><h3 class="center">منو ضحك أول؟ 😂</h3><div class="row"><button class="btn red" data-a="bhlLose" data-v="${a.id}">${a.av} ${esc(a.name)}</button><button class="btn red" data-a="bhlLose" data-v="${b.id}">${b.av} ${esc(b.name)}</button></div>`;
+ const L=X.loser&&pById(X.loser);const W=L?(L.id===X.a?b:a):null;
+ return `${duel}<div class="unmask card"><div class="who">${W?W.av:'🤝'}</div><h2>${W?`${esc(W.name)} فاز! ${esc(L.name)} ضحك بعد ${X.t} ثانية 😂`:'تعادل حديدي! ٦٠ ثانية بدون ضحكة 🗿'}</h2><div class="verdict good">${W?'👁️ عيون صخر +٢':'🧊 الاثنين +١'}</div></div><h3>🏆 المجموع</h3>${sBoard('stare',X.d)}<button class="btn big primary" data-a="bhlNext">👀 جولة جديدة</button>`};
+M.bhlPlay=()=>{const X=TMP.bhl;if(X.ph!==1)return;I(()=>{if(X.ph!==1)return;X.t++;const e=$('#bhlT');if(e)e.textContent=X.t;if(X.t>=60){X.ph=2;X.loser=null;X.d={[X.a]:1,[X.b]:1};sAdd('stare',X.a,1,1);sAdd('stare',X.b,1,1);sfx('win');save();go('bhlPlay')}},1000)};
+A.bhlGo=()=>{TMP.bhl.ph=1;TMP.bhl.t=0;sfx('drum');go('bhlPlay')};
+A.bhlShuffle=()=>{INIT.stare();render()};
+A.bhlLose=v=>{const X=TMP.bhl;if(X.ph!==1)return;X.loser=v;const w=v===X.a?X.b:X.a;X.d={[w]:2};sAdd('stare',w,2,1);X.ph=2;sfx('honk');confetti(60,['😂','👀']);save();go('bhlPlay')};
+A.bhlNext=()=>{INIT.stare();go('bhlPlay')};
+
+/* ---- 🤥 TWO TRUTHS & A LIE ---- */
+INIT.ttruth=()=>{const X=TMP.ttl||(TMP.ttl={});X.p=nextP(X);X.ph='write';X.ready=false;X.st=[];X.lie=-1;X.order=[];X.vi=0;X.vready=false;X.votes={};X.d={}};
+V.ttlPlay=()=>{const X=TMP.ttl;const p=pById(X.p);if(!p){INIT.ttruth();return V.ttlPlay()}
+ if(X.ph==='write'){if(!X.ready)return passH(p,`${esc(p.name)} يكتب حقيقتين وچذبة`,'اكتب ٣ أشياء عن نفسك: ٢ صدگ ووحدة چذب. خلّي الچذبة مقنعة 😈','','ttlReady',`أنا ${esc(p.name)} ✍️`)+boardIf('ttruth');
+  return `<h3 class="center">✍️ اكتب بالسر (التطبيق يخربط الترتيب)</h3><p>✅ حقيقة ١</p><div class="addrow"><input id="tt0" maxlength="80" placeholder="شي صار وياك فعلاً" autocomplete="off"></div><p>✅ حقيقة ٢</p><div class="addrow"><input id="tt1" maxlength="80" placeholder="شي ثاني صحيح" autocomplete="off"></div><p>🤥 الچذبة</p><div class="addrow"><input id="tt2" maxlength="80" placeholder="چذبة مقنعة" autocomplete="off"></div><button class="btn big primary" data-a="ttlSubmit">✅ خلصت</button>`}
+ if(X.ph==='read')return turnH(p,'يقرا الجمل بصوت عالي، والباقين يدققون بوجهه 🧐')+`${X.st.map((s,i)=>`<div class="card" style="font-size:19px;font-weight:800"><span class="pill">${i+1}</span> ${esc(s)}</div>`).join('')}<p class="center muted">اسألوه عن كل جملة قبل التصويت 🕵️</p><button class="btn big primary" data-a="ttlVoteGo">🗳️ صوّتوا بالسر</button>`;
+ if(X.ph==='vote'){const v=pById(X.order[X.vi]);if(!v){X.ph='res';return V.ttlPlay()}if(!X.vready)return passH(v,`دور ${esc(v.name)} يصوّت`,'أي جملة هي الچذبة؟ 🤥',`${X.vi+1} / ${X.order.length}`,'ttlVReady',`أنا ${esc(v.name)} 🗳️`);
+  return `<h3 class="center">${v.av} أي وحدة الچذبة؟</h3><div class="opt">${X.st.map((s,i)=>`<button class="gbtn" data-a="ttlCast" data-v="${i}">${i+1}. ${esc(s)}</button>`).join('')}</div>`}
+ const fooled=X.order.filter(id=>X.votes[id]!==X.lie).length;
+ return `${X.st.map((s,i)=>`<div class="card" style="font-size:18px;font-weight:800;${i===X.lie?'border:2px solid #ff5d5d;background:rgba(255,93,93,.15)':''}">${i===X.lie?'🤥':'✅'} ${esc(s)}<div class="muted" style="font-size:13px;margin-top:4px">${X.order.filter(id=>X.votes[id]===i).map(id=>{const q=pById(id);return q?q.av+' '+esc(q.name):''}).join(' • ')||'—'}</div></div>`).join('')}<div class="verdict center ${fooled?'bad':'good'}">${fooled?`😈 ${esc(p.name)} ضحك على ${fooled} +${fooled}`:'🕵️ كلكم كشفتوه!'}</div><h3>🏆 المجموع</h3>${sBoard('ttruth',X.d)}<button class="btn big primary" data-a="ttlNext">🤥 اللاعب الجاي</button>`};
+M.ttlPlay=()=>{const X=TMP.ttl;if(X.ph==='write'&&X.ready){const i=$('#tt0');if(i)i.focus()}};
+A.ttlReady=()=>{TMP.ttl.ready=true;render()};
+A.ttlSubmit=()=>{const X=TMP.ttl;const v=[0,1,2].map(i=>{const e=$('#tt'+i);return (e&&e.value||'').trim()});if(v.some(x=>x.length<3)){toast('اكتب الثلاث جمل كاملة 😅');return}const idx=shuffle([0,1,2]);X.st=idx.map(i=>v[i]);X.lie=idx.indexOf(2);X.ph='read';X.order=shuffle(oth3(X.p).map(q=>q.id));sfx('pop');render()};
+A.ttlVoteGo=()=>{TMP.ttl.ph='vote';render()};
+A.ttlVReady=()=>{TMP.ttl.vready=true;render()};
+A.ttlCast=v=>{const X=TMP.ttl;if(X.ph!=='vote'||!X.vready)return;X.votes[X.order[X.vi]]=+v;X.vi++;X.vready=false;sfx('pop');if(X.vi<X.order.length)return render();X.ph='res';X.d={};X.order.forEach(id=>{if(X.votes[id]===X.lie){sAdd('ttruth',id,1,1);X.d[id]=1}});const f=X.order.filter(id=>X.votes[id]!==X.lie).length;if(f){sAdd('ttruth',X.p,f,f);X.d[X.p]=f;sfx('honk')}else{sfx('win');confetti(60,['🕵️'])}save();go('ttlPlay')};
+A.ttlNext=()=>{INIT.ttruth();go('ttlPlay')};
+
 /* ============================ ACTIONS ============================ */
 A.go=v=>go(v);
 A.home=()=>{if(GUARDED.includes(screen)){modal(`<h3 class="center">🚪 تطلع من اللعبة؟</h3><p class="center muted">الجولة الحالية راح تنلغي</p><div class="row"><button class="btn red" data-a="confirmHome">إي، اطلع</button><button class="btn" data-a="closeModal">لا، كمّل</button></div>`)}else go('home')};
@@ -2478,8 +2796,8 @@ A.confirmWipe=()=>{players=[];customCats=[];selCats=null;gstats={rounds:0,caught
 let wakeLock=null;function keepAwake(){try{if(navigator.wakeLock&&!wakeLock)navigator.wakeLock.request('screen').then(l=>{wakeLock=l;l.addEventListener('release',()=>{wakeLock=null})}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const a=el.dataset.a;if(!A[a])return;keepAwake();
- if(performance.now()-lastRender<380&&!el.closest('#ov')&&!['toggleSound','home','letPt','drawCol','drawSize','drawClear','chOk','chSkip','newHint','react','stAns','wqAns','fsTap','dqAns','emoAdd','emoDel','mpCfg','mpOpt','bombPass','tbOk','tbSkip','lieV','wyrPick','boomPeek','tenStop'].includes(a))return;
- if(!['spin','toggleSound','addPlayer','cycleAv','flipCard','castVote','pickGuess','chOk','chSkip','tdGo','tdPick','likelyGo','letPt','drawCol','mafAct','frHot','frGuess','drawWin','clsSubmit','react','stAns','wqAns','fsTap','dqAns','emoAdd','mpAct','mpCast','bombPass','tbOk','tbSkip','wyrPick','tenStop','hlGuess'].includes(a))sfx('click');A[a](el.dataset.v,el)});
+ if(performance.now()-lastRender<380&&!el.closest('#ov')&&!['toggleSound','home','letPt','drawCol','drawSize','drawClear','chOk','chSkip','newHint','react','stAns','wqAns','fsTap','dqAns','emoAdd','emoDel','mpCfg','mpOpt','bombPass','tbOk','tbSkip','lieV','wyrPick','boomPeek','tenStop','bidPlus','qqAsk','ynHint'].includes(a))return;
+ if(!['spin','toggleSound','addPlayer','cycleAv','flipCard','castVote','pickGuess','chOk','chSkip','tdGo','tdPick','likelyGo','letPt','drawCol','mafAct','frHot','frGuess','drawWin','clsSubmit','react','stAns','wqAns','fsTap','dqAns','emoAdd','mpAct','mpCast','bombPass','tbOk','tbSkip','wyrPick','tenStop','hlGuess','bidPlus','qqAsk','milAns'].includes(a))sfx('click');A[a](el.dataset.v,el)});
 
 render();
 cloudLoad();
